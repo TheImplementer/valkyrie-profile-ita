@@ -12,8 +12,10 @@ button pictures and crystals it holds five English words, each in its own style:
 The Japanese row ("... 残り Period 経過 消費") belongs to the Japanese release and is kept, as are
 START, OPEN and ReTry (button names). Each word is redrawn inside its English ink box (WORDS), so
 whatever rectangle the game samples around it still holds the whole word: the text is scaled to the
-box's height and squeezed when it is wider. Where the game shows these pieces wasn't seen in TinyPSX
-(the free world map comes after Arngrim's opening events), so the boxes come from the picture itself.
+box's height and squeezed when it is wider. Seen in TinyPSX: the chapter card that opens the world
+map uses the large "Chapter", the serif "Period" and the bottom line; free flight, from chapter 1 on,
+shows the italic "Chapter" and "Period" with italic digits at the bottom left. The italic words are
+drawn in Verdana Bold Italic, the closest in weight to the original's heavy pixel italic.
 """
 import os
 import struct
@@ -24,8 +26,8 @@ RAMP, ITALIC = 'ramp', 'italic'
 WORDS = {
     'chapter': ('Chapter', 162, 17, 237, 36, 'HelveticaNeue-Light', RAMP, 'left'),
     'period': ('Period', 134, 40, 182, 54, 'HiraMinProN-W3', RAMP, 'left'),
-    'italic_chapter': ('Chapter', 144, 108, 196, 117, 'Times New Roman Bold Italic', ITALIC, 'left'),
-    'italic_period': ('Period', 200, 108, 245, 117, 'Times New Roman Bold Italic', ITALIC, 'left'),
+    'italic_chapter': ('Chapter', 144, 108, 196, 117, 'Verdana Bold Italic', ITALIC, 'left'),
+    'italic_period': ('Period', 200, 108, 245, 117, 'Verdana Bold Italic', ITALIC, 'left'),
     'end_of_world': ('Periods remaining until End of World', 2, 194, 250, 207, 'HiraMinProN-W3', RAMP, 'left'),
 }
 HEADER = '# Valkyrie Profile world map HUD'
@@ -85,6 +87,8 @@ def _coverage(text, english, font, w, h):
 def draw(name, text):
     """{(x, y): index} for every pixel of the word's box, and the squeeze."""
     english, x0, y0, x1, y1, font, style, align = WORDS[name]
+    if style == ITALIC:
+        english = 'Chapter Period'      # one size for both italic words, as in the English
     w = x1 - x0 + 1; h = y1 - y0 + 1
     if style == ITALIC:
         cov, sq = _coverage(text, english, font, w - 2, h - 2)      # room for the outline

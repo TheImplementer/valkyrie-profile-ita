@@ -126,10 +126,13 @@ coverage (1-15); the italic "Chapter Period" is index 1 inside a ring of 13.
 
 **Seen in TinyPSX:** the chapter card that opens the world map shows the large "Chapter", the
 serif "Period" and the bottom line ("Capitolo - 0", "Periodo 0 / 30", "222 Periodi alla fine del
-mondo"), in the English places. The italic "Chapter Period" wasn't on that screen. To get there
+mondo"), in the English places. The italic "Chapter" and "Period" are the small counter at the
+bottom left during free flight, from chapter 1 on ("Capitolo 1", "Periodo 3 / 24"; chapter 0 shows
+no counter). They are drawn in Verdana Bold Italic at one size for both words. To get there
 headless, use the scene-jump recipe with story state D0 = 0, D1 = 0xFF (`set mem 0x801e5ca8 = 0xff00 w`)
 and jump to scene 0x800, the engine's world map, as a storyline's END step does: the card is up
-about 450 frames later, then the free flight with its minimap. (A new game played with CROSS every
+about 450 frames later; CROSS dismisses it for the free flight with its minimap. For the italic
+counter, also set the chapter and period first (`set mem 0x801e5c40 = 0x0301 h`: G0x68 = 1, G0x69 = 3). (A new game played with CROSS every
 90 frames, walking LEFT on Valhalla's balcony around frame 15,000 and pressing START at 34,600,
 reaches the sky lesson and the parchment map, but stalls in Arngrim's forest fight at frame 42,000.)
 
