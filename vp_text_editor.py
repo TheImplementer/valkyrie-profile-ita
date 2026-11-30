@@ -52,6 +52,9 @@ Two rules learned by running edited discs in TinyPSX:
   * the message box size is pushed by the script, not taken from the text: a longer line wraps at
     the box edge and extra lines scroll the box. `build` reports this per edited record, and
     `build --fit-boxes` rewrites the width/height pushes so the box fits the new text.
+    A size can also be set by hand: a header line "# box 14: 180 x 56" in a scene's edit file
+    makes every literal box call of record 14 push that width and height (it wins over
+    --fit-boxes, and applies whether or not the record's text is edited).
 
 Edit file syntax (one record per "@@ N" line, N = record number in the scene):
   plain characters      glyphs, looked up in the scene's font by bitmap (vp_glyph_names.json); a
@@ -344,6 +347,43 @@ def set_push(script, word, value):
     struct.pack_into('<I', script, 0x1C + 4 * word, 0x12 << 24 | value)
 
 
+BOX_LINE = re.compile(r'# box (\d+): (\d+) x (\d+)')
+BOX_W = (16, SCREEN_W - 16)
+BOX_H = (14, SCREEN_H - 16)
+
+
+def read_box_sizes(path):
+    """{record: (width, height)} from a scene edit file's "# box N: W x H" header lines."""
+    out = {}
+    for line in open(path, encoding='utf-8').read().split('\n'):
+        if line.startswith('@@ '):
+            break
+        m = BOX_LINE.fullmatch(line.strip())
+        if m:
+            out[int(m.group(1))] = (int(m.group(2)), int(m.group(3)))
+    return out
+
+
+def set_box(scene, k, w, h):
+    """Push width w and height h in every literal box call of record k. Returns report lines."""
+    if not (BOX_W[0] <= w <= BOX_W[1] and BOX_H[0] <= h <= BOX_H[1]):
+        raise ValueError(f'record {k}: box {w} x {h} is out of range '
+                         f'(width {BOX_W[0]}-{BOX_W[1]}, height {BOX_H[0]}-{BOX_H[1]})')
+    calls = box_calls(scene.block.script).get(k, [])
+    if not calls:
+        raise ValueError(f'record {k}: a box size is set, but the script has no literal box call for it')
+    px, ph = measure(scene.block.records[k], scene.font)
+    notes = []
+    for iw, ih, (x, y, ow, oh, _, _), func in calls:
+        set_push(scene.block.script, iw, w); set_push(scene.block.script, ih, h)
+        how = [x for x, c in (('wraps at the box edge', w <= px), ('scrolls', h < ph)) if c]
+        notes.append(f'record {k}: box {ow} x {oh} -> {w} x {h}, set by hand ({BOX_FUNCS[func]} at word {iw + 4:#x})'
+                     + (f'; the {px} x {ph} px text ' + ' and '.join(how) if how else '')
+                     + (f'; WARNING: x {x} + width {w} runs off the {SCREEN_W}-pixel screen'
+                        if x > 15 and x + w > SCREEN_W - 16 else ''))
+    return notes
+
+
 def fit_boxes(scene, k, fit):
     """Check record k's boxes; with fit, grow the pushed width/height. Returns report lines."""
     px, ph = measure(scene.block.records[k], scene.font)
@@ -564,9 +604,14 @@ EDIT_HELP = ['# Edit the text under any "@@ N" line; delete records you do not c
              '# {xx} is a raw glyph code. Records 0-13 are the shared system strings.']
 
 
-def edit_file_text(scene, place, recs, note=''):
-    """An edit file (the format `export` writes and `build` reads) for {record: text}."""
-    lines = [f'# Valkyrie Profile scene {scene:#x} ({place}){note}'] + EDIT_HELP + ['']
+def edit_file_text(scene, place, recs, note='', boxes=None):
+    """An edit file (the format `export` writes and `build` reads) for {record: text}, with
+    boxes {record: (width, height)} as "# box" header lines."""
+    lines = [f'# Valkyrie Profile scene {scene:#x} ({place}){note}'] + EDIT_HELP
+    if boxes:
+        lines += ['# Box sizes set by hand (width x height in pixels; 14 pixels per line of text):']
+        lines += [f'# box {k}: {w} x {h}' for k, (w, h) in sorted(boxes.items())]
+    lines += ['']
     for k in sorted(recs):
         lines.append(f'@@ {k}'); lines.append(recs[k])
     return '\n'.join(lines) + '\n'
@@ -744,7 +789,7 @@ class EditFiles:
 
     def __init__(self, paths):
         self.edits = []; self.table_edits = []; self.title = None; self.worldmap = {}; self.system = {}
-        self.camp_tabs = {}
+        self.camp_tabs = {}; self.boxes = {}
         for path in paths:
             if vtitle.is_title_edit_file(path):
                 self.title = vtitle.read_edit_file(path)
@@ -763,10 +808,13 @@ class EditFiles:
             else:
                 scene, recs = read_edit_file(path)
                 self.edits.append((path, scene, recs))
+                b = read_box_sizes(path)
+                if b:
+                    self.boxes.setdefault(scene, {}).update(b)
 
     def build_args(self):
         return dict(table_edits=self.table_edits, title=self.title, worldmap=self.worldmap, system=self.system,
-                    camp_tabs=self.camp_tabs)
+                    camp_tabs=self.camp_tabs, boxes=self.boxes)
 
 
 def apply_edits(s, recs, db_get, origin=''):
@@ -880,24 +928,38 @@ def build_tables(arc, dirw, table_edits, link, patches, log=print):
 
 
 def build_image(disc, arc, dirw, names, edits, output, fit=False, log=print, table_edits=(), link=True,
-                title=None, worldmap=None, system=None, camp_tabs=None):
+                title=None, worldmap=None, system=None, camp_tabs=None, boxes=None):
     """edits: [(origin label, scene id, {record: text})]; table_edits: [(origin label, menu or battle
     table key ('2175', '1806.1'), {message id: text})]; system: {record 0-13: text}, written into
-    every scene; camp_tabs: {tab label message id: box width}. Writes output (.cue + .bin)."""
+    every scene; camp_tabs: {tab label message id: box width}; boxes: {scene: {record: (width,
+    height)}}, box sizes set by hand. Writes output (.cue + .bin)."""
+    boxes = boxes or {}
     db = []
     db_get = lambda: db[0] if db else db.append(glyph_db(arc, dirw, names)) or db[0]
     patches = {}; total = 0
     edits, quiet = with_system(arc, dirw, names, edits, system)
+    seen = {sc for _, sc, _ in edits}
+    edits = edits + [(f'box sizes, scene {sc:#x}', sc, {}) for sc in sorted(boxes) if boxes[sc] and sc not in seen]
     sys_stats = collections.Counter(); tightest = None
     for origin, scene, recs in edits:
         s = Scene(arc, dirw, scene, names)
         s.font.quiet = scene in quiet          # a scene only the system messages change: no per-glyph log
         changed = apply_edits(s, recs, db_get, f'{origin}: ')
-        if not changed:
+        sized = boxes.get(scene, {})
+        if not changed and not sized:
             if scene not in quiet:
                 log(f'{origin}: scene {scene:#x}: no changes')
             continue
-        notes = [n for k in changed for n in fit_boxes(s, k, fit) if k >= SYSTEM_RECORDS or not system]
+        notes = [n for k in changed if k not in sized for n in fit_boxes(s, k, fit)
+                 if k >= SYSTEM_RECORDS or not system]
+        for k, (w, h) in sorted(sized.items()):
+            if not 0 <= k < len(s.orig_records):
+                raise ValueError(f'{origin}: scene {scene:#x} has no record {k}')
+            try:
+                notes += set_box(s, k, w, h)
+            except ValueError as e:
+                raise ValueError(f'{origin}: scene {scene:#x}: {e}')
+        changed = sorted(set(changed) | set(sized))
         pkg, room = s.repack()
         if len(pkg) > room:
             pkg, room = s.repack(recompress_all=True)

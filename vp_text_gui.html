@@ -19,15 +19,19 @@ button:hover { border-color: var(--accent); }
 button.primary { background: #4a3a12; border-color: var(--accent); color: var(--accent2); }
 button:disabled { opacity: .45; cursor: default; }
 select { background: var(--panel2); border: 1px solid var(--line); border-radius: 5px; padding: 3px 6px; }
-input[type=text], input[type=search] { background: var(--panel2); border: 1px solid var(--line); border-radius: 5px; padding: 5px 8px; }
+input[type=text], input[type=search], input[type=number] { background: var(--panel2); border: 1px solid var(--line); border-radius: 5px; padding: 5px 8px; }
 #app { display: grid; grid-template-rows: auto 1fr; height: 100%; }
 header { display: flex; align-items: center; gap: 12px; padding: 8px 12px; background: var(--panel); border-bottom: 1px solid var(--line); flex-wrap: wrap; }
 header h1 { font-size: 14px; margin: 0; color: var(--accent2); letter-spacing: .3px; white-space: nowrap; }
 header .disc { color: var(--dim); font-family: var(--mono); font-size: 11px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 30ch; }
 header .spacer { flex: 1; }
 header #out { width: 30ch; font-family: var(--mono); font-size: 12px; }
-#main { display: grid; grid-template-columns: 270px 300px 1fr; min-height: 0; }
-.col { display: flex; flex-direction: column; min-height: 0; border-right: 1px solid var(--line); }
+#main { display: grid; grid-template-columns: var(--w1, 270px) 6px var(--w2, 300px) 6px 1fr; min-height: 0; }
+.split { cursor: col-resize; background: var(--panel); border-left: 1px solid var(--line); border-right: 1px solid var(--line); }
+.split:hover, .split.drag { background: #4a3a12; border-color: var(--accent); }
+body.dragging { cursor: col-resize; user-select: none; }
+body.rowdrag { cursor: row-resize; user-select: none; }
+.col { display: flex; flex-direction: column; min-height: 0; min-width: 0; }
 .col .head { padding: 8px; border-bottom: 1px solid var(--line); display: flex; gap: 6px; align-items: center; }
 .col .head input { flex: 1; min-width: 0; }
 .list { overflow: auto; flex: 1; }
@@ -43,8 +47,19 @@ header #out { width: 30ch; font-family: var(--mono); font-size: 12px; }
 #editor .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
 #title { font-size: 15px; font-weight: 600; }
 #title small { color: var(--dim); font-weight: 400; margin-left: 6px; }
-textarea#text { width: 100%; min-height: 110px; resize: vertical; background: #121318; border: 1px solid var(--line);
+textarea#text { width: 100%; height: 110px; min-height: 60px; resize: vertical; flex: none; background: #121318; border: 1px solid var(--line);
   border-radius: 6px; padding: 8px 10px; font-family: var(--mono); font-size: 14px; line-height: 1.5; }
+#boxsize { display: grid; grid-template-columns: auto auto 1fr; gap: 4px 6px; align-items: center; }
+.stepper { display: flex; }
+.stepper input { width: 52px; padding: 3px 4px; text-align: center; border-radius: 0; -moz-appearance: textfield; appearance: textfield; }
+.stepper input::-webkit-inner-spin-button, .stepper input::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+.stepper button { width: 24px; padding: 2px 0; font-family: var(--mono); }
+.stepper button:first-child { border-radius: 5px 0 0 5px; border-right: none; }
+.stepper button:last-child { border-radius: 0 5px 5px 0; border-left: none; }
+.hand { color: var(--accent2); }
+.tgrip { height: 12px; margin-top: -8px; cursor: row-resize; display: flex; align-items: center; justify-content: center; flex: none; touch-action: none; }
+.tgrip::before { content: ''; width: 48px; height: 4px; border-radius: 2px; background: var(--line); }
+.tgrip:hover::before, .tgrip.drag::before { background: var(--accent); }
 textarea#text:focus { outline: none; border-color: var(--accent); }
 .tools button { font-size: 12px; padding: 2px 7px; font-family: var(--mono); }
 .status { font-size: 12px; color: var(--dim); }
@@ -101,11 +116,13 @@ input[type=range] { width: 100%; }
       <input type="search" id="search" placeholder="Search all text…"></div>
     <div class="list" id="scenes"></div>
   </div>
+  <div class="split" data-w="w1" title="Drag to resize; double-click to reset"></div>
   <div class="col">
     <div class="head"><span id="scenehead" class="status">Pick a scene</span><span class="spacer" style="flex:1"></span>
       <label class="chk status"><input type="checkbox" id="spoken"> lines only</label></div>
     <div class="list" id="records"></div>
   </div>
+  <div class="split" data-w="w2" title="Drag to resize; double-click to reset"></div>
   <div id="editor"><div class="empty">Pick a scene and a record to edit. The preview draws the box and text the way the game does.</div></div>
 </div>
 </div>
@@ -115,6 +132,7 @@ input[type=range] { width: 100%; }
     <button id="revert" title="Back to the disc's text">Revert</button></div>
   <div class="row tools" id="tools"></div>
   <textarea id="text" spellcheck="false"></textarea>
+  <div class="tgrip" title="Drag to make the text box taller or shorter; double-click to reset"></div>
   <div class="status" id="status"></div>
   <div class="card" id="legend"><h3>Codes in this line <span class="status">(click a code to insert it)</span></h3>
     <div class="codes" id="here"></div>
@@ -124,7 +142,14 @@ input[type=range] { width: 100%; }
   <div id="stage">
     <canvas id="screen" width="320" height="240"></canvas>
     <div id="side">
-      <div class="card"><h3>Box</h3><div class="kv" id="boxinfo"></div>
+      <div class="card"><h3>Box</h3>
+        <div id="boxsize" title="The box size the script pushes for this record, in pixels; build writes it into the disc. 14 pixels per line of text.">
+          <span class="status">W</span><span class="stepper"><button data-bump="bw" data-d="-1" title="1 pixel narrower (shift: 8)">−</button><input type="number" id="bw" step="1"><button data-bump="bw" data-d="1" title="1 pixel wider (shift: 8)">+</button></span><span class="status">px</span>
+          <span class="status">H</span><span class="stepper"><button data-bump="bh" data-d="-14" title="One line shorter (shift: 1 pixel)">−</button><input type="number" id="bh" step="14"><button data-bump="bh" data-d="14" title="One line taller (shift: 1 pixel)">+</button></span><span class="status" id="blines"></span></div>
+        <div class="row" style="margin-top:4px">
+          <button id="bfit" title="Size the box to the text: the widest line plus 6 pixels, 14 pixels per line">Fit text</button>
+          <button id="bscript" title="Back to the size the script pushes on the disc">Script size</button></div>
+        <div class="kv" id="boxinfo" style="margin-top:8px"></div>
         <div class="row" style="margin-top:6px"><select id="call"></select></div></div>
       <div class="card"><h3>Typing</h3>
         <input type="range" id="reveal" min="0" max="0" value="0">
@@ -142,6 +167,7 @@ input[type=range] { width: 100%; }
     <button id="revert" title="Back to the disc's text">Revert</button></div>
   <div class="row tools" id="tools"></div>
   <textarea id="text" spellcheck="false"></textarea>
+  <div class="tgrip" title="Drag to make the text box taller or shorter; double-click to reset"></div>
   <div class="status" id="status"></div>
   <canvas id="mscreen" width="380" height="120"></canvas>
   <div class="card"><h3>About this message</h3><div class="kv" id="minfo"></div></div>
@@ -265,13 +291,14 @@ function boxFor() {
   let b, auto = false;
   if (calls.length) b = { ...calls[Math.min(S.call, calls.length - 1)] };
   else { b = { x: 4, y: 4, w: Math.max(32, S.px + 6), h: Math.max(14, S.ph), wait: 0, func: '', word: 0 }; auto = true; }
-  const ow = b.w, oh = b.h;
-  if ($('#fit').checked && !auto) { if (b.w <= S.px) b.w = S.px + 6; if (b.h < S.ph) b.h = S.ph; }
+  const ow = b.w, oh = b.h, hand = !auto && S.scene.records[S.rec].box;
+  if (hand) { b.w = hand[0]; b.h = hand[1]; }
+  else if ($('#fit').checked && !auto) { if (b.w <= S.px) b.w = S.px + 6; if (b.h < S.ph) b.h = S.ph; }
   let x = b.x, y = b.y, side = '';
   if (x === 0 || x === 2) x = 24; else if (x === 1 || x === 3) x = 296 - b.w;
   else if (x === 4) x = 160 - Math.floor(b.w / 2); else if (x >= 8 && x < 16) { x = 24; side = ' (actor side: shown left)'; }
   if (y === 2) y = 16; else if (y === 3) y = 192 - b.h; else if (y === 4) y = 120 - Math.floor(b.h / 2);
-  return { ...b, sx: x, sy: y, ow, oh, auto, side };
+  return { ...b, sx: x, sy: y, ow, oh, auto, side, hand: !!hand };
 }
 
 function drawSkin(ctx, dx, dy, W, H) {
@@ -347,11 +374,17 @@ function render() {
   $('#reveal').max = L.glyphs;
   const calls = S.scene.boxes[S.rec] || [];
   $('#boxinfo').innerHTML = [
-    ['size', `${b.w} × ${b.h}` + (b.w !== b.ow || b.h !== b.oh ? ` <span class="status">(script: ${b.ow} × ${b.oh})</span>` : '')],
+    ['size', `<span class="${b.hand ? 'hand' : ''}">${b.w} × ${b.h}</span>` + (b.hand ? ` <span class="status">(set by hand; script: ${b.ow} × ${b.oh})</span>`
+      : b.w !== b.ow || b.h !== b.oh ? ` <span class="status">(script: ${b.ow} × ${b.oh})</span>` : '')
+      + (calls.length > 1 && b.hand ? ` <span class="status">· all ${calls.length} calls</span>` : '')],
     ['at', `${b.sx}, ${b.sy}` + (b.x !== b.sx || b.y !== b.sy ? ` <span class="status">(pushed ${b.x}, ${b.y})${b.side}</span>` : '')],
     ['text', `${S.px} × ${S.ph} px, ${L.pages.length} page${L.pages.length > 1 ? 's' : ''}`],
     ['call', b.auto ? '<span class="warn">no literal call: size chosen at run time; centred box shown</span>' : `${b.func} at word 0x${b.word.toString(16)}` + (b.wait ? `, then waits ${b.wait} frames` : '')],
   ].map(([k, v]) => `<span>${k}</span><span>${v}</span>`).join('');
+  for (const [id, v] of [['#bw', b.w], ['#bh', b.h]]) { const el = $(id); el.disabled = b.auto; if (!(boxTimer && boxKey === S.scene.id + ':' + S.rec)) el.value = v; }
+  document.querySelectorAll('[data-bump]').forEach(x => x.disabled = b.auto);
+  $('#blines').textContent = `px · ${+(b.h / 14).toFixed(2)} line${b.h === 14 ? '' : 's'}`;
+  $('#bfit').disabled = b.auto; $('#bscript').disabled = !b.hand;
   const callSel = $('#call');
   callSel.style.display = calls.length > 1 ? '' : 'none';
   if (calls.length > 1 && callSel.options.length !== calls.length)
@@ -387,6 +420,25 @@ async function save() {
   const sc = S.init.scenes.find(s => s.id === S.scene.id); if (sc) sc.edited = r.count;
   renderRecords(); renderScenes(); updateCount();
 }
+let boxTimer = null, boxKey = '';
+// A size typed or stepped: show it at once, store it once the typing pauses.
+function boxTyped(delay) {
+  const w = parseInt($('#bw').value), h = parseInt($('#bh').value), L = S.scene.limits;
+  if (!(w >= L.w[0] && w <= L.w[1] && h >= L.h[0] && h <= L.h[1])) return;
+  const rec = S.scene.records[S.rec], calls = S.scene.boxes[S.rec] || [];
+  if (!calls.length) return;
+  rec.box = calls.every(c => c.w === w && c.h === h) ? null : [w, h];
+  const k = S.rec, sc = S.scene;
+  clearTimeout(boxTimer); boxKey = sc.id + ':' + k;
+  boxTimer = setTimeout(() => { boxTimer = null; setBox(rec.box, k, sc); }, delay);
+  render();
+}
+async function setBox(size, k = S.rec, sc = S.scene) {
+  const r = await api('/api/box', { scene: sc.id, rec: k, size });
+  if (!r.ok) { if (sc === S.scene && k === S.rec) $('#notes').innerHTML = `<span class="bad">${escapeHtml(r.error)}</span>`; return; }
+  sc.records[k].box = r.box;
+  if (sc === S.scene) { if (k === S.rec) render(); renderRecords(); }
+}
 function onEdit() {
   renderLegend();
   clearTimeout(previewTimer); clearTimeout(saveTimer);
@@ -419,7 +471,7 @@ function renderRecords() {
   $('#records').innerHTML = S.scene.records.filter(r => !only || (r.k >= 14 && plain(r.text).trim())).map(r => {
     const calls = S.scene.boxes[r.k] || [];
     return `<div class="item ${r.k === S.rec ? 'sel' : ''}" data-r="${r.k}"><div class="t">${escapeHtml(plain(r.text) || '(empty)')}</div>
-      <div class="m"><span class="id">#${r.k}</span>${calls.length ? `<span>box ${calls[0].w}×${calls[0].h}</span>` : ''}${r.k < 14 ? '<span>system string</span>' : ''}${r.edited ? '<span class="dot"></span>' : ''}</div></div>`;
+      <div class="m"><span class="id">#${r.k}</span>${r.box && calls.length ? `<span class="hand" title="set by hand; script ${calls[0].w}×${calls[0].h}">box ${r.box[0]}×${r.box[1]}</span>` : calls.length ? `<span>box ${calls[0].w}×${calls[0].h}</span>` : ''}${r.k < 14 ? '<span>system string</span>' : ''}${r.edited || r.box ? '<span class="dot"></span>' : ''}</div></div>`;
   }).join('');
 }
 function updateCount() {
@@ -506,7 +558,7 @@ function openMessage(mid) {
   const m = S.menu.messages.find(x => x.id === mid); if (!m) return;
   const ed = $('#editor'); ed.innerHTML = ''; ed.appendChild($('#menutpl').content.cloneNode(true));
   $('#title').innerHTML = `${tableLabel()} ${S.menu.word} · message 0x${mid.toString(16).padStart(4, '0')}<small>${escapeHtml(S.menu.name)}</small>`;
-  $('#text').value = m.text;
+  $('#text').value = m.text; sizeText();
   $('#text').addEventListener('input', onMenuEdit);
   $('#revert').onclick = () => { $('#text').value = m.orig; onMenuEdit(); };
   const battle = S.menu.kind === 'battle';
@@ -590,7 +642,7 @@ function openRecord(k) {
   const ed = $('#editor'); ed.innerHTML = ''; ed.appendChild($('#edtpl').content.cloneNode(true));
   const r = S.scene.records[k];
   $('#title').innerHTML = `Scene 0x${S.scene.id.toString(16)} · record ${k}<small>${r.k < 14 ? 'shared system string' : ''}</small>`;
-  $('#text').value = r.text;
+  $('#text').value = r.text; sizeText();
   $('#text').addEventListener('input', onEdit);
   $('#revert').onclick = () => { $('#text').value = r.orig; onEdit(); };
   $('#tools').innerHTML = TOOLS.map(([t, h]) => `<button data-ins="${escapeHtml(t)}" title="${h}">${escapeHtml(t)}</button>`).join('');
@@ -604,6 +656,17 @@ function openRecord(k) {
   $('#bg').value = localGet('bg') || 'valhalla';
   $('#bg').onchange = () => { localSet('bg', $('#bg').value); render(); };
   $('#call').onchange = () => { S.call = +$('#call').value; render(); };
+  $('#bw').oninput = $('#bh').oninput = () => boxTyped(250);
+  $('#bw').onchange = $('#bh').onchange = () => { if (!boxTimer) render(); };   // leaving a field shows what was kept
+  $('#boxsize').onclick = (e) => {
+    const t = e.target.closest('[data-bump]'); if (!t) return;
+    const el = $('#' + t.dataset.bump), d = +t.dataset.d, L = S.scene.limits[t.dataset.bump === 'bw' ? 'w' : 'h'];
+    const step = e.shiftKey ? (t.dataset.bump === 'bw' ? 8 : 1) * Math.sign(d) : d;
+    el.value = Math.max(L[0], Math.min(L[1], (parseInt(el.value) || 0) + step));
+    boxTyped(150);
+  };
+  $('#bfit').onclick = () => setBox([S.px + 6, Math.max(14, S.ph)]);
+  $('#bscript').onclick = () => setBox(null);
   $('#page').onchange = () => { $('#reveal').dataset.touched = '0'; render(); };
   $('#reveal').oninput = () => { $('#reveal').dataset.touched = '1'; render(); };
   $('#play').onclick = () => S.playing ? stopPlay() : startPlay();
@@ -627,6 +690,60 @@ function startPlay() {
 function stopPlay() { S.playing = false; clearInterval(S.timer); const p = $('#play'); if (p) p.textContent = '▶ Play'; }
 function localGet(k) { try { return localStorage.getItem('vpgui.' + k); } catch (e) { return null; } }
 function localSet(k, v) { try { localStorage.setItem('vpgui.' + k, v); } catch (e) {} }
+
+// ---------------------------------------------------------------- resizing
+// The two list columns are dragged by the handles between them; the text box by its corner.
+// Sizes are remembered, so the text box keeps its height from record to record.
+const COL_MIN = 140, EDITOR_MIN = 360;
+function setColWidth(k, w) {
+  const main = $('#main'), other = k === 'w1' ? 'w2' : 'w1';
+  const ow = parseFloat(getComputedStyle(main).getPropertyValue('--' + other)) || (other === 'w1' ? 270 : 300);
+  w = Math.round(Math.max(COL_MIN, Math.min(w, main.clientWidth - ow - 12 - EDITOR_MIN)));
+  main.style.setProperty('--' + k, w + 'px'); return w;
+}
+function initSplits() {
+  for (const k of ['w1', 'w2']) { const w = +localGet(k); if (w) setColWidth(k, w); }
+  document.querySelectorAll('.split').forEach(h => {
+    const k = h.dataset.w;
+    h.onpointerdown = (e) => {
+      e.preventDefault(); h.setPointerCapture(e.pointerId);
+      const col = h.previousElementSibling, x0 = e.clientX, w0 = col.getBoundingClientRect().width;
+      h.classList.add('drag'); document.body.classList.add('dragging');
+      h.onpointermove = (m) => setColWidth(k, w0 + m.clientX - x0);
+      h.onpointerup = h.onpointercancel = () => {
+        h.onpointermove = h.onpointerup = h.onpointercancel = null;
+        h.classList.remove('drag'); document.body.classList.remove('dragging');
+        localSet(k, parseInt($('#main').style.getPropertyValue('--' + k)));
+      };
+    };
+    h.ondblclick = () => { $('#main').style.removeProperty('--' + k); localSet(k, ''); };
+  });
+}
+let textObserver = null;
+function sizeText() {
+  const ta = $('#text'), h = +localGet('texth'), g = $('.tgrip');
+  if (h) ta.style.height = h + 'px';
+  g.onpointerdown = (e) => {
+    e.preventDefault(); g.setPointerCapture(e.pointerId);
+    const y0 = e.clientY, h0 = ta.offsetHeight;
+    g.classList.add('drag'); document.body.classList.add('rowdrag');
+    g.onpointermove = (m) => { ta.style.height = Math.max(60, h0 + m.clientY - y0) + 'px'; };
+    g.onpointerup = g.onpointercancel = () => {
+      g.onpointermove = g.onpointerup = g.onpointercancel = null;
+      g.classList.remove('drag'); document.body.classList.remove('rowdrag');
+      localSet('texth', ta.offsetHeight);
+    };
+  };
+  g.ondblclick = () => { ta.style.height = ''; localSet('texth', ''); };
+  if (textObserver) textObserver.disconnect();
+  if (!window.ResizeObserver) return;
+  let first = true;
+  textObserver = new ResizeObserver(() => {
+    if (first) { first = false; return; }           // the initial report, not a drag
+    if (ta.isConnected && ta.offsetHeight) localSet('texth', ta.offsetHeight);
+  });
+  textObserver.observe(ta);
+}
 
 // ---------------------------------------------------------------- legend
 // What each code does. Sources: the renderer's command handlers (table 0x8007DC6C), the layout
@@ -688,6 +805,7 @@ function renderAllCodes() {
   $('#out').value = localGet('out') || S.init.output;
   $('#fit').checked = localGet('fit') === '1';
   $('#run').disabled = !S.init.tinypsx;
+  initSplits();
   renderScenes(); updateCount();
   $('#scenes').onclick = (e) => {
     const it = e.target.closest('.item'); if (!it) return;

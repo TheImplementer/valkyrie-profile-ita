@@ -19,7 +19,9 @@ The preview draws what the game would draw, from what the editor learned (docs/V
   * the record bytes are exactly what `build` writes (same encoder, glyphs added to the font
     included), drawn with the scene's own glyph bitmaps and widths;
   * the box position and size are the script's pushes for that record (x / y anchors 0-4 resolved
-    the way the library wrapper func_033c does), or the fitted size when "Fit boxes" is on;
+    the way the library wrapper func_033c does), or the fitted size when "Fit boxes" is on, or a
+    size set by hand in the Box card (saved as a "# box N: W x H" line in the scene's edit file,
+    which build writes into the pushes);
   * layout follows the game's layout pass (0x80052C3C): advance = width byte x width scale, word
     wrap when the word would reach the box width, line height 12 x height scale + 2, pages at
     <page>, and a box shorter than its text scrolls a line at a time;
@@ -76,6 +78,8 @@ class Workspace:
         except OSError:
             self.map = []
         self.edits = {}; self.menu_edits = {}         # menu_edits: {table key: {id: text}}
+        self.boxes = {}                               # {scene: {record: (width, height)}}, set by hand
+        self.paths = {}                               # {scene: the edit file it was read from}
         self.no_link = set()                          # table keys whose edit file says "# no-link"
         self.title = None                             # title-menu labels (vp_title_menu), if a file has them
         self.worldmap = {}                            # world-map text (vp_worldmap_text): built as it is
@@ -110,9 +114,13 @@ class Workspace:
                             self.no_link.add(key)
                         continue
                     scene, recs = ed.read_edit_file(path)
+                    boxes = ed.read_box_sizes(path)
                 except SystemExit:
                     continue
                 self.edits.setdefault(scene, {}).update(recs)
+                self.paths.setdefault(scene, path)
+                if boxes:
+                    self.boxes.setdefault(scene, {}).update(boxes)
         self.tables = ed.text_tables(self.arc, self.dirw)
         self.copies = collections.defaultdict(list)     # (id, original text) -> [table keys]
         for w, tb in self.tables.items():
@@ -175,17 +183,18 @@ class Workspace:
         calls = ed.box_calls(s.orig_script)
         boxes = {r: [{'x': v[0], 'y': v[1], 'w': v[2], 'h': v[3], 'wait': v[5], 'func': ed.BOX_FUNCS[f],
                       'word': iw + 4} for iw, ih, v, f in lst] for r, lst in calls.items() if r < len(s.orig_records)}
-        edits = self.edits.get(k, {})
+        edits = self.edits.get(k, {}); sized = self.boxes.get(k, {})
         recs = []
         for r in range(len(s.orig_records)):
             t = s.text(r)
-            recs.append({'k': r, 'orig': t, 'text': edits.get(r, t), 'edited': r in edits})
+            recs.append({'k': r, 'orig': t, 'text': edits.get(r, t), 'edited': r in edits,
+                         'box': list(sized[r]) if r in sized else None})
         f = s.font
         return {'id': k, 'place': self.place(k), 'word': s.word, 'sectors': [s.pkg.first, s.pkg.end - 1],
                 'records': recs, 'boxes': boxes,
                 'font': {'n': f.n, 'widths': f.widths, 'bitmaps': [b.hex() for b in f.bitmaps],
                          'chars': [f.char(c) for c in range(1, f.n + 1)]},
-                'prefer': s.preferred_codes()}
+                'prefer': s.preferred_codes(), 'limits': {'w': ed.BOX_W, 'h': ed.BOX_H}}
 
     def preview(self, k, r, text):
         s = self.scene(k)
@@ -227,15 +236,41 @@ class Workspace:
             self._write(k)
             return {'ok': True, 'edited': r in recs, 'count': len(recs)}
 
+    def set_box(self, k, r, size):
+        """Set record r's box to size [width, height] by hand, or back to the script's with None."""
+        s = self.scene(k)
+        calls = ed.box_calls(s.orig_script).get(r, [])
+        if size is not None:
+            w, h = int(size[0]), int(size[1])
+            if not calls:
+                return {'ok': False, 'error': 'the script has no literal box call for this record'}
+            if not (ed.BOX_W[0] <= w <= ed.BOX_W[1] and ed.BOX_H[0] <= h <= ed.BOX_H[1]):
+                return {'ok': False, 'error': f'width {ed.BOX_W[0]}-{ed.BOX_W[1]}, height {ed.BOX_H[0]}-{ed.BOX_H[1]}'}
+            if all((v[2], v[3]) == (w, h) for _, _, v, _ in calls):
+                size = None                       # the script's own size: nothing to store
+        with self.lock:
+            boxes = self.boxes.setdefault(k, {})
+            if size is None:
+                boxes.pop(r, None)
+            else:
+                boxes[r] = (w, h)
+            if not boxes:
+                self.boxes.pop(k, None)
+            self._write(k)
+            return {'ok': True, 'box': list(boxes[r]) if r in boxes else None}
+
     def _write(self, k):
-        path = os.path.join(self.edits_dir, f'scene_{k:#05x}.txt')
-        recs = self.edits.get(k, {})
-        if not recs:
+        # back to the file the scene came from; a new one is named as `export` names them (scene_0x1b.txt)
+        path = self.paths.setdefault(k, os.path.join(self.edits_dir, f'scene_{k:#x}.txt'))
+        recs = self.edits.get(k, {}); boxes = self.boxes.get(k, {})
+        if not recs and not boxes:
             self.edits.pop(k, None)
             if os.path.exists(path):
                 os.remove(path)
+            self.paths.pop(k, None)
             return
-        open(path, 'w', encoding='utf-8').write(ed.edit_file_text(k, self.place(k) or '-', recs, ': edited in vp_text_gui.py'))
+        open(path, 'w', encoding='utf-8').write(ed.edit_file_text(k, self.place(k) or '-', recs, ': edited in vp_text_gui.py',
+                                                                  boxes))
 
     def build(self, output, fit, link=True):
         output = os.path.abspath(os.path.expanduser(output))
@@ -249,7 +284,8 @@ class Workspace:
             with self.lock:
                 ed.build_image(self.disc, self.arc, self.dirw, self.names, edits, output, fit, log.append,
                                table_edits=menu_edits, link=link, title=self.title,
-                               worldmap=self.worldmap, system=self.system, camp_tabs=self.camp_tabs)
+                               worldmap=self.worldmap, system=self.system, camp_tabs=self.camp_tabs,
+                               boxes={k: dict(v) for k, v in self.boxes.items()})
         except (ValueError, SystemExit) as e:
             log.append(f'ERROR: {e}'); return {'ok': False, 'log': '\n'.join(log)}
         return {'ok': True, 'log': '\n'.join(log), 'output': output}
@@ -409,6 +445,8 @@ def make_handler(ws, default_out):
                     return self._send(ws.preview(int(body['scene']), int(body['rec']), body['text']))
                 if self.path == '/api/save':
                     return self._send(ws.save(int(body['scene']), int(body['rec']), body['text']))
+                if self.path == '/api/box':
+                    return self._send(ws.set_box(int(body['scene']), int(body['rec']), body.get('size')))
                 if self.path == '/api/build':
                     return self._send(ws.build(body['output'], bool(body.get('fit')), body.get('link', True) is not False))
                 if self.path == '/api/menu_preview':
