@@ -96,6 +96,7 @@ vbattle = _load('vp_battle_text')
 vwm = _load('vp_worldmap_text')
 vtabs = _load('vp_camp_tabs')
 vhints = _load('vp_config_hints')
+vsave = _load('vp_save_boxes')
 
 SECTOR = 2048
 ARG_BYTES = vst.ARG_BYTES
@@ -875,7 +876,7 @@ def build_tables(arc, dirw, table_edits, link, patches, log=print):
     text_tables. An entry with no_link set changes only its own table, and is applied after the
     others so it wins over a linked copy. Adds sector patches; returns the number of tables changed."""
     if not table_edits:
-        return 0
+        return 0, {}, False
     tables = text_tables(arc, dirw); links = collections.defaultdict(list)
     ordered = sorted(table_edits, key=lambda e: bool(e[3:] and e[3]))
     for origin, key, recs, *own in ordered:
@@ -901,6 +902,7 @@ def build_tables(arc, dirw, table_edits, link, patches, log=print):
                 units.append(vmenu.ItalicFont(arc, dirw, w, t6.italic))
         log('italic title font (packages 6 and 2173): ' + ', '.join(
             f'{c} as {chr(b + 0x1F)!r}' for c, b in sorted(t6.registry.items(), key=lambda kv: kv[1])))
+    play_time = False       # the Data screen's play-time label translated: file 1 needs vsave.title_patch
     for t in changed:
         ids = t.changed()
         shown = ', '.join(f'{m:#x}' for m in ids[:12]) + (f' and {len(ids) - 12} more' if len(ids) > 12 else '')
@@ -913,6 +915,8 @@ def build_tables(arc, dirw, table_edits, link, patches, log=print):
         log(f'{table_title(t)}: messages {shown} changed{linked}{grown}')
         if t.kind == 'menu' and t.word == vhints.WORD:
             vhints.patch(types.SimpleNamespace(**globals()), t, log)     # the Configure hint boxes
+        if t.kind == 'menu' and t.word == vsave.WORD:
+            play_time = vsave.patch(types.SimpleNamespace(**globals()), t, log)    # the Data screen's message boxes
         t.write()
         units += [u for u in t.units if u not in units]
     for u in units:
@@ -924,7 +928,7 @@ def build_tables(arc, dirw, table_edits, link, patches, log=print):
                              f'({len(pkg) - room} too many)')
         log(f'  {u.label}: package {u.used} -> {len(pkg)} bytes of {room}')
         _patch_sectors(arc, u.first, u.end, pkg, room, patches)
-    return len(changed), (dict(t6.italic) if t6 is not None and t6.registry else {})
+    return len(changed), (dict(t6.italic) if t6 is not None and t6.registry else {}), play_time
 
 
 def build_image(disc, arc, dirw, names, edits, output, fit=False, log=print, table_edits=(), link=True,
@@ -981,15 +985,16 @@ def build_image(disc, arc, dirw, names, edits, output, fit=False, log=print, tab
         log(f'system messages: records {", ".join(map(str, sorted(system)))} written into every scene '
             f'({sys_stats["scenes"]} with no other edits'
             + (f'; the least room left is {tightest[0]} bytes, scene {tightest[1]:#x}' if tightest else '') + ')')
-    menus, accents = build_tables(arc, dirw, table_edits, link, patches, log)
+    menus, accents, play_time = build_tables(arc, dirw, table_edits, link, patches, log)
     if worldmap:
         done = vwm.build(types.SimpleNamespace(**globals()), arc, dirw, names, worldmap, db_get, log)
         if done:
             wm, packed, room = done
             _patch_sectors(arc, wm.first, wm.end, packed, room, patches)
-    if title:
-        log('title menu (files 7 and 1):')
-        for f, packed, room in vtitle.build_files(types.SimpleNamespace(**globals()), arc, dirw, title, log):
+    if title or play_time:
+        log('title menu (files 7 and 1):' if title else 'title program (file 1):')
+        for f, packed, room in vtitle.build_files(types.SimpleNamespace(**globals()), arc, dirw, title, log,
+                                                  vsave.title_patch if play_time else None):
             _patch_sectors(arc, f.first, f.end, packed, room, patches)
     if camp_tabs or accents:
         log(f'camp menu program (file {vtabs.WORD}):')

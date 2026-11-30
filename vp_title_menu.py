@@ -308,12 +308,25 @@ class TitleFile:
         return self.ed.write_container([ent]), (self.end - self.first) * self.ed.SECTOR
 
 
-def build_files(ed, arc, dirw, labels, log=print):
-    """[(TitleFile, packed bytes, room)] for files 7 and 1."""
-    sheet = TitleFile(ed, arc, dirw, SHEET_WORD); code = TitleFile(ed, arc, dirw, CODE_WORD)
-    tim, prog = build(sheet.data, code.data, labels, log)
+def build_files(ed, arc, dirw, labels, log=print, code_patch=None):
+    """[(TitleFile, packed bytes, room)] for files 7 and 1; with no labels, file 1 alone.
+    code_patch(code) -> (code, [notes]) also changes file 1 (the Continue list's play time)."""
+    code = TitleFile(ed, arc, dirw, CODE_WORD)
+    files = []
+    if labels:
+        sheet = TitleFile(ed, arc, dirw, SHEET_WORD)
+        tim, prog = build(sheet.data, code.data, labels, log)
+        files.append((sheet, tim))
+    else:
+        prog = code.data
+    if code_patch:
+        prog, notes = code_patch(prog)
+        for n in notes:
+            log(f'  {n}')
+    if prog != code.data:
+        files.append((code, prog))
     out = []
-    for f, data in ((sheet, tim), (code, prog)):
+    for f, data in files:
         packed, room = f.pack(data)
         if len(packed) > room:
             raise ValueError(f'{f.label}: needs {len(packed)} bytes, its sectors hold {room}')

@@ -104,7 +104,7 @@ MEMORY CARD non formattata.
 @@ 0x011d
 {81 80 02}Non sono dati di Valkyrie Profile.
 @@ 0x011e
-{81 80 07}Tempo di gioco
+{81 80 07}Tempo giocato
 @@ 0x011f
 {81 80 07}Grado
 @@ 0x0120
