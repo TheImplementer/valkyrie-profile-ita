@@ -19,6 +19,10 @@ does for its longer hints, which cover the screen title's labels), narrower when
 moving the whole hint with it. The right edge stays at 456. The build does this whenever table 2184
 changes; a hint whose text is unchanged keeps its English layout.
 
+The title screen's Options (file 1, the title program) has its own copy of the Configure program,
+hint layouts included, drawn with table 2184's strings. `patch` returns a function that fits those
+too, in file 1: only the lists whose text is one of package 2184's hints.
+
 A glyph is drawn 2 pixels wider than its font width (checked on screen against "imposta" and
 "per scegliere").
 """
@@ -82,12 +86,15 @@ def _runs(glyphs, blank):
     return out
 
 
-def fit(prog, table, blank=0x61):
-    """prog with every changed hint fitted; returns (new prog, [notes])."""
+def fit(prog, table, blank=0x61, only=None):
+    """prog with every changed hint fitted; returns (new prog, [notes]). only: fit just the lists
+    whose text is one of these message ids."""
     prog = bytearray(prog); notes = []
     for recs in lists(prog):
         t = next(r for r in recs if prog[r] == TEXT)
         mid, = struct.unpack_from('<I', prog, t + 4)
+        if only is not None and mid not in only:
+            continue
         try:
             k = table.index(mid)
         except KeyError:
@@ -140,14 +147,28 @@ def fit(prog, table, blank=0x61):
     return bytes(prog), notes
 
 
+def hint_ids(prog):
+    """The message ids of the hints in a Configure program."""
+    return {struct.unpack_from('<I', prog, r + 4)[0] for recs in lists(prog) for r in recs if prog[r] == TEXT}
+
+
+def title_fit(code, table, ids):
+    """File 1 (the title program) with its copy of the hints fitted; (code, [notes])."""
+    code, notes = fit(code, table, only=ids)
+    return code, [f'title Options {n}' for n in notes]
+
+
 def patch(ed, table, log=print):
-    """Fit the hints in table's package (a vp_menu_text.MenuText of package 2184) to its strings."""
+    """Fit the hints in table's package (a vp_menu_text.MenuText of package 2184) to its strings.
+    Returns code_patch(code) -> (code, [notes]), which fits the title program's copy the same way."""
     pkg = table.pkg
     ents = [list(e) for e in ed.read_container(pkg.parts[PROGRAM_PART][1])]
     prog = ed.unpack(*ents[0])
+    ids = hint_ids(prog)
     new, notes = fit(prog, table)
     for n in notes:
         log(f'  Configure {n}')
     if new != prog:
         ents[0] = [ents[0][0], ed.vslz.compress(new, ents[0][0]), len(new)]
         pkg.parts[PROGRAM_PART][1] = ed.write_container(ents)
+    return lambda code: title_fit(code, table, ids)

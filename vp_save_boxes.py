@@ -26,8 +26,10 @@ of 999 hours.
 
 The title screen's Continue list draws the same line with its own copy of that code, in file 1 (the
 title program, loaded at 0x8002F824): `li v0, 200` at CONTINUE_TIME_AT. Its label is the same
-message 0x11E, so `title_patch` moves that time to TIME_X too; the build applies it to file 1
-whenever `patch` reports the label translated.
+message 0x11E, so `title_patch` moves that time to TIME_X too. File 1 also holds a copy of the
+load side's message boxes ("Load this data?"), with table 2185's strings: `title_patch` fits those
+lists as well (only those whose text is one of package 2185's boxes). `patch` returns it, and the
+build applies it to file 1.
 
 A glyph is drawn 2 pixels wider than its font width, as on the Configure screen.
 """
@@ -87,11 +89,22 @@ def _set_time_x(prog, off, where):
     return f'play time x {w & 0xFFFF} -> {TIME_X}'
 
 
-def title_patch(code):
-    """File 1 (the title program) with the Continue list's play time at TIME_X; (code, [notes])."""
-    code = bytearray(code)
-    note = _set_time_x(code, CONTINUE_TIME_AT - TITLE_BASE, 'title program (file 1)')
-    return bytes(code), [f'Continue list {note}'] if note else []
+def box_ids(prog):
+    """The message ids of the boxes in a Data program."""
+    return {struct.unpack_from('<I', prog, recs[0] + 4)[0] for recs in lists(prog) if prog[recs[0]] == TEXT}
+
+
+def title_patch(code, table, ids):
+    """File 1 (the title program) with its copy of the boxes whose text is in ids fitted, and the
+    Continue list's play time at TIME_X when the label is translated; (code, [notes])."""
+    code, notes = fit(code, table, only=ids, time_at=None)
+    notes = [f'title Continue {n}' for n in notes]
+    if play_time_translated(table):
+        code = bytearray(code)
+        note = _set_time_x(code, CONTINUE_TIME_AT - TITLE_BASE, 'title program (file 1)')
+        if note:
+            notes.append(f'title Continue list {note}')
+    return bytes(code), notes
 
 
 def play_time_translated(table):
@@ -103,14 +116,17 @@ def _x(prog, r):
     return struct.unpack_from('<h', prog, r + 12)[0]
 
 
-def fit(prog, table):
-    """prog with every changed message box fitted; returns (new prog, [notes])."""
+def fit(prog, table, only=None, time_at=TIME_X_AT):
+    """prog with every changed message box fitted; returns (new prog, [notes]). only: fit just the
+    lists whose text is one of these message ids; time_at: where the play time's x is (None: nowhere)."""
     prog = bytearray(prog); notes = []
     for recs in lists(prog):
         t = recs[0]
         if prog[t] != TEXT:
             continue
         mid, = struct.unpack_from('<I', prog, t + 4)
+        if only is not None and mid not in only:
+            continue
         try:
             k = table.index(mid)
         except KeyError:
@@ -146,8 +162,8 @@ def fit(prog, table):
             struct.pack_into('<h', prog, r + 12, _x(prog, r) - left)
         notes.append(f'message {mid:#x}: box {bw} -> {bw + grow} px wide'
                      + (f', buttons {move} px right' if move else ''))
-    if play_time_translated(table):
-        note = _set_time_x(prog, TIME_X_AT, 'Data screen')
+    if time_at is not None and play_time_translated(table):
+        note = _set_time_x(prog, time_at, 'Data screen')
         if note:
             notes.append(note)
     return bytes(prog), notes
@@ -155,14 +171,15 @@ def fit(prog, table):
 
 def patch(ed, table, log=print):
     """Fit the message boxes in table's package (a vp_menu_text.MenuText of package 2185) to its
-    strings. Returns True when the play-time label is translated (file 1 then needs title_patch)."""
+    strings. Returns code_patch(code) -> (code, [notes]), which does the same in the title program."""
     pkg = table.pkg
     ents = [list(e) for e in ed.read_container(pkg.parts[PROGRAM_PART][1])]
     prog = ed.unpack(*ents[0])
+    ids = box_ids(prog)
     new, notes = fit(prog, table)
     for n in notes:
         log(f'  Data screen {n}')
     if new != prog:
         ents[0] = [ents[0][0], ed.vslz.compress(new, ents[0][0]), len(new)]
         pkg.parts[PROGRAM_PART][1] = ed.write_container(ents)
-    return play_time_translated(table)
+    return lambda code: title_patch(code, table, ids)
