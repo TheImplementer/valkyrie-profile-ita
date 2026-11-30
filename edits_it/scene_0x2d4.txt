@@ -2,12 +2,8 @@
 
 @@ 14
 <19:0100>Elfo
-「Benvenuta,
-Vergine della Battaglia Valkyrie.
-Desiderate qualcosa da me?
-È facile perdersi nella foresta
-che si estende oltre questo punto.
-Anche una come voi
-potrebbe smarrirsi.
-Venite,
-vi farò da guida.
+「Benvenuta, Vergine della Battaglia Valkyrie.
+Desiderate qualcosa da me? È facile perdersi
+nella foresta che si estende oltre questo punto.
+Anche una come voi potrebbe smarrirsi.
+Venite, vi farò da guida.

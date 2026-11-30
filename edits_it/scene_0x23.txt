@@ -48,11 +48,9 @@ L'hanno torturato a morte<7:0b>-<7:01>
 <19:ffff>Cittadino
 「Mi dispiace, ragazzina, ma è la verità<3:1e>.<3:ff>
 Il suo corpo è appeso a un palo in città<3:1e>!<3:ff>
-È orribile.
-Ma non è tutto. Il peggio è che
-dato che ha pestato i piedi ai nobili,
-hanno mandato tutto l'esercito a sterminare
-tutti i ladri dei bassifondi.
+È orribile. E non è tutto: siccome ha pestato
+i piedi ai nobili, hanno mandato l'esercito
+a sterminare tutti i ladri dei bassifondi.
 @@ 27
 <19:ffff>Cittadino
 「Dovete andarvene<3:1e>!<3:ff>

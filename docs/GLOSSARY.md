@@ -468,6 +468,32 @@ shortened until they fit on screen:
 | Options | Velocità testo | Vel. testo |
 | Options | the Dash help line | shortened to fit its box |
 
+### Lines shortened beside a portrait
+
+A box beside a speaker's portrait keeps at most five lines and scrolls the rest (`docs/MESSAGE_BOX.md`,
+"Boxes beside a portrait"). Fifteen lines would have scrolled three to eight lines, and the speaker's
+name with them. They were rejoined into fewer, wider lines (up to 251 px, inside the game's own
+widest boxes) and trimmed where that wasn't enough, so none scrolls more than two lines. The English
+of all fifteen scrolls as much or more.
+
+| Where | Cut | Now |
+|---|---|---|
+| scene 0x23 #25 | tutto l'esercito; dato che | l'esercito; siccome (1 line scrolls) |
+| scene 0x24 #28 | rejoined only | page 1 fits |
+| scene 0x51 #18 | rejoined only | 1 line scrolls |
+| scene 0x52 #29 | rejoined only | 1 line scrolls |
+| scene 0x55 #22 | molto degradata; non mi servirebbe | degradata; non mi serve |
+| scene 0x58 #17 | quindi venite; E venite da sola; vi attenderemo con trepidazione | venite; E da sola; vi attendiamo trepidanti (2 lines scroll) |
+| scene 0x87 #15 | durante una battaglia; Questi punti esperienza si accumulano | in battaglia; Questi punti si accumulano |
+| scene 0x10A #42 | rejoined only | page 2 fits |
+| scene 0x11F #16 | Per una specie di... vendetta?!; Lui non c'entra niente con tutto questo!! | Per vendetta?!; Non c'entra niente!! (1 line scrolls) |
+| scene 0x2C3 #38 | Potrete avere ... se sconfiggete; che abita le scogliere; nel profondo della foresta; piuttosto facile | lo avrete battendo; delle scogliere; nella foresta; facile (2 lines scroll) |
+| scene 0x2C3 #42 | rejoined only | fits |
+| scene 0x2C3 #54 | rejoined only | fits |
+| scene 0x2D4 #14 | rejoined only | 1 line scrolls |
+| scene 0x436 #14 | a voi e invece non l'ho fatto | a voi e invece no (2 lines scroll) |
+| scene 0x45D #23 | come una battaglia contro i non morti | contro i non morti (page 2 fits) |
+
 ## Conventions kept from the English text
 
 * The 「 opening bracket on spoken lines, and the game's ・・・ and ... ellipses as they were.

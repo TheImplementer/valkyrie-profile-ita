@@ -35,13 +35,10 @@ per litigare tra amici?
 「MA QUALI AMICI?!
 @@ 22
 <19:0000>Lezard
-「Hmph. Comunque<3:1e>, <3:ff>quest'anima
-è molto degradata.
+「Hmph. Comunque<3:1e>, <3:ff>quest'anima è degradata.
 I suoi ricordi, la sua personalità...
-Non posso garantire
-che cosa ne sarà.
-Una cosa così incompleta
-non mi servirebbe a nulla.
+Non posso garantire che cosa ne sarà.
+Una cosa così incompleta non mi serve a nulla.
 @@ 23
 <19:0100>Mystina
 「Mah<3:0c>...<3:ff> sarà

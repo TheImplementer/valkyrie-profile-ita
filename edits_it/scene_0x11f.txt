@@ -10,14 +10,11 @@ cara insegnante.
 brillante che io abbia mai avuto.
 @@ 16
 <19:ffff>Lorenta
-「Allora perché, cosa può mai
-spingerti a fare una cosa simile?!
-Sei arrivato a rapire
-mio marito! Perché? Per una
-specie di... vendetta?!
-Se è questo il motivo, allora...
-ti prego! Lascia andare mio marito!
-Lui non c'entra niente con tutto questo!!
+「Allora perché, cosa può mai spingerti
+a fare una cosa simile?! Sei arrivato a rapire
+mio marito! Perché? Per vendetta?!
+Se è questo il motivo, allora... ti prego!
+Lascia andare mio marito! Non c'entra niente!!
 @@ 17
 <19:ffff>Lezard
 「Vendetta?

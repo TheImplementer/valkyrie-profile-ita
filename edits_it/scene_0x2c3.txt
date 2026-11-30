@@ -122,18 +122,12 @@ Questi sono i quattro strumenti.
 「Dove posso trovarli?
 @@ 38
 <19:0100>Elfo
-「Le "Gocce Polari" sono in
-una fonte della foresta, a sud.
-Potrete avere il "Filo d'Argento" se
-sconfiggete il Grande Ragno che abita
-le scogliere a nordest.
-Il "Candeliere d'Oro" è stato rubato
-dalla scimmia gigante che vive
-nel profondo della foresta.
-Procurarsi questi oggetti
-sarà piuttosto facile
-per una come voi,
-Vergine della Battaglia, ma<3:0c>...<3:ff>
+「Le "Gocce Polari" sono in una fonte a sud.
+Il "Filo d'Argento" lo avrete battendo il Grande
+Ragno delle scogliere a nordest. Il "Candeliere
+d'Oro" l'ha rubato la scimmia gigante
+che vive nella foresta. Per una come voi, Vergine
+della Battaglia, sarà facile procurarli, ma<3:0c>...<3:ff>
 @@ 39
 <19:0000>Valkyrie
 「Che c'è?
@@ -147,13 +141,10 @@ C'è un problema?
 di pietrificare?
 @@ 42
 <19:0100>Elfo
-「Esatto.
-L'oggetto più importante, la
-"Piuma Incantata", è
-una piuma del Cockatrice.
-Per ottenerne una
-dovrete prima, naturalmente,
-sconfiggerne uno<7:0b>-<7:01>
+「Esatto. L'oggetto più importante, la
+"Piuma Incantata", è una piuma del Cockatrice.
+Per ottenerne una dovrete prima,
+naturalmente, sconfiggerne uno<7:0b>-<7:01>
 @@ 43
 <19:0000>Valkyrie
 「<3:0c>...<3:ff>Quindi se raccolgo quegli oggetti,
@@ -198,13 +189,10 @@ Prendetelo, prego.
 「Ti sono debitrice, elfo.
 @@ 54
 <19:0100>Elfo
-「Non c'è di che.
-Dopotutto, avete liberato la foresta
-da quelle bestie moleste.
-Se avete portato qui la
-Gemma Fiamma Maledetta,
-allora Asgard stessa deve essere
-in grave pericolo.
+「Non c'è di che. Dopotutto, avete liberato
+la foresta da quelle bestie moleste. Se avete
+portato qui la Gemma Fiamma Maledetta, allora
+Asgard stessa deve essere in grave pericolo.
 @@ 56
 <19:0100>Elfo
 「Avete raccolto tutti gli oggetti?

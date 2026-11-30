@@ -128,13 +128,10 @@ se non vi dispiace.
 @@ 42
 <19:0000>Brahms
 「Questo è ciò che so.<page>
-Hrist, sorella maggiore delle tre
-dee del fato...
-Quel recipiente non può esprimere
-i tuoi veri poteri.
-È evidente che dormi ancora,
-e non ti sei destata del tutto.
-Forse era troppo presto
+Hrist, sorella maggiore delle tre dee del fato...
+Quel recipiente non può esprimere i tuoi veri
+poteri. È evidente che dormi ancora, e non ti sei
+destata del tutto. Forse era troppo presto
 per venire a farmi visita?
 @@ 44
 <19:0000>Brahms

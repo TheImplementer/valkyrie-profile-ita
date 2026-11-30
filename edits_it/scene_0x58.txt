@@ -16,15 +16,11 @@ dormendo...
 「Ti sei perso, piccolino?
 @@ 17
 <19:0100>Famiglio
-「<3:06>Oggi era il compleanno della mia
-carissima insegnante, non è vero?
-Desidererei tanto
-ricordare i vecchi tempi.
-Questo gatto vi mostrerà
-la strada, quindi venite, vi prego.
-E venite da sola. Vostro marito
-e io vi attenderemo
-con trepidazione.<3:ff>
+「<3:06>Oggi era il compleanno della mia carissima
+insegnante, non è vero? Desidererei tanto
+ricordare i vecchi tempi. Questo gatto
+vi mostrerà la strada: venite, vi prego. E da sola.
+Vostro marito e io vi attendiamo trepidanti.<3:ff>
 <7:0b>-<7:01>Lezard Valeth
 @@ 18
 <19:0000>Lorenta
