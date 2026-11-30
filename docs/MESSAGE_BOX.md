@@ -144,6 +144,18 @@ Italian lines are often longer than the English. Because the six box values are 
   and whose grown height would end below y = 232 (`SCREEN_H - BOTTOM_MARGIN`). The Sprite's lesson
   on gems in the Artolian Mountain Ruins (scene 0x7D #30) is 17 lines in a 98-pixel box at y = 4
   in both languages: grown, it would end at y = 242, so it keeps its height and scrolls.
+* **Boxes beside a portrait:** a portrait covers the bottom left (x 0-120) or bottom right
+  (x 200-320) of the screen, and the tallest heads reach y = 88 (Freya's hat). The English lets a
+  box reach into that area by about a line at most (477 boxes, almost all by 14 pixels or less), and
+  191 English portrait boxes are shorter than their text and scroll. A grown box on a line that
+  shows a portrait (`<19>`) may run over it no further than its English box or 14 pixels, whichever
+  is more. Otherwise the build first moves it up, as far as y = 16, where 122 English portrait boxes
+  sit. If that isn't enough, it also keeps fewer lines, and the text scrolls a line at a time as in
+  the English. The speaker's name, on the first line, then scrolls out of the box when the last line
+  comes. The build log says which: "clear of the portrait: y 32 -> 16, 1 line scroll". From 3
+  scrolled lines it suggests shortening the text instead. On disc 1 this moves 150 boxes: 71 only
+  move up, 47 scroll a line, 17 two, and 15 three or more. The side comes from `<19>`: `0100` left,
+  `0000` right, `ffff` the side the x anchor sets; for other x values both sides count.
 * **Fixed boxes:** system messages and boxes opened by the engine itself can't grow, so their lines
   are shortened instead (`docs/GLOSSARY.md`).
 

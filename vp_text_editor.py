@@ -289,6 +289,59 @@ SCREEN_W = 320
 SCREEN_H = 240
 BOTTOM_MARGIN = 8           # a grown box must end above SCREEN_H - BOTTOM_MARGIN
 
+# A speaker's portrait (<19:...>) is drawn over the bottom left (x 0-120) or bottom right (x 200-320)
+# of the screen; the tallest heads reach y 88 (Freya's hat, measured in TinyPSX). 477 English boxes
+# reach into that area, almost all by at most one line (14 px), and 191 English portrait boxes are
+# shorter than their text and scroll. So a grown box that would run further over a portrait than
+# both its English box and PORTRAIT_SLACK first moves up (not above PORTRAIT_TOP_Y, where 122
+# English portrait boxes sit) and then keeps a shorter height, and the text scrolls as the English
+# does.
+PORTRAIT_TOP = 88
+PORTRAIT_SPANS = {'L': (0, 120), 'R': (200, 320)}
+PORTRAIT_SLACK = 14
+PORTRAIT_TOP_Y = 16
+PORTRAIT_SIDE_FFFF = {0: 'L', 1: 'R', 2: 'R', 3: 'L'}   # <19:ffff>: the side the x anchor sets (0xE0)
+PORTRAIT_SHORTEN = 3        # scrolling this many lines or more: the log suggests shortening the text
+
+
+def box_frame(x, y, w, h):
+    """(left, right, top, bottom) of a box's frame on screen, from its pushed values."""
+    xu = {0: 24, 2: 24, 1: 296 - w, 3: 296 - w, 4: 160 - w // 2}.get(x, x)
+    yu = {2: 16, 3: 192 - h, 4: 120 - h // 2}.get(y, y)
+    return xu - 8, xu + w + 9, yu + 1, yu + h + 14
+
+
+def portrait_sides(text, x):
+    """The sides ('L', 'R') where a record's portraits show; '?' when the side can't be told."""
+    out = set()
+    for v in re.findall(r'<19:([0-9a-f]{4})>', text):
+        out.add({'0100': 'L', '0000': 'R'}.get(v) or PORTRAIT_SIDE_FFFF.get(x, '?'))
+    return out
+
+
+def portrait_depth(x, y, w, h, sides):
+    """How many pixels a box's frame runs below PORTRAIT_TOP over one of its portraits (0: none)."""
+    left, right, _, bottom = box_frame(x, y, w, h)
+    spans = [s for side in sides for s in (PORTRAIT_SPANS.values() if side == '?' else [PORTRAIT_SPANS[side]])]
+    if bottom <= PORTRAIT_TOP or not any(left < b and right > a for a, b in spans):
+        return 0
+    return bottom - PORTRAIT_TOP
+
+
+def clear_portrait(x, y, w, h, need_w, need_h, sides):
+    """(y, height, scrolled lines) for a grown box beside a portrait: no deeper over it than the
+    English box or PORTRAIT_SLACK, moving up first, then keeping fewer lines (the rest scrolls)."""
+    limit = max(portrait_depth(x, y, w, h, sides), PORTRAIT_SLACK)
+    if portrait_depth(x, y, need_w, need_h, sides) <= limit:
+        return y, need_h, 0
+    ny = y
+    if y not in (2, 3, 4) and y > PORTRAIT_TOP_Y:
+        ny = max(PORTRAIT_TOP_Y, y - (portrait_depth(x, y, need_w, need_h, sides) - limit))
+    nh = need_h
+    while nh > max(h, LINE_PX) and portrait_depth(x, ny, need_w, nh, sides) > limit:
+        nh -= LINE_PX
+    return ny, nh, (need_h - nh) // LINE_PX
+
 
 def measure(rec, font):
     """(widest line in pixels, height in pixels of the tallest page) of a record, measured the way
@@ -402,14 +455,29 @@ def fit_boxes(scene, k, fit):
             # past the bottom: the English scrolled this box too, so keep its height and let it
             # scroll the same way
             need_h = h; scrolls = '; height kept: it scrolls, as the English did'
-        if (need_w, need_h) == (w, h):
-            notes.append(f'record {k}: {px} x {ph} px fits its box {w} x {h} ({BOX_FUNCS[func]} at word {iw + 4:#x})'
-                         + scrolls)
+        need_y = y; portrait = ''
+        sides = set() if actor else portrait_sides(render(tokens(scene.block.records[k], scene.font)), x)
+        if sides and need_h > h:
+            need_y, need_h, scrolled = clear_portrait(x, y, w, h, need_w, need_h, sides)
+            if need_y != y or scrolled:
+                portrait = ('; clear of the portrait: '
+                            + ', '.join(p for p in ((f'y {y} -> {need_y}' if need_y != y else ''),
+                                                    (f'{scrolled} line{"s" if scrolled > 1 else ""} scroll'
+                                                     if scrolled else '')) if p)
+                            + ('; consider shortening the text' if scrolled >= PORTRAIT_SHORTEN else ''))
+        if (need_w, need_h, need_y) == (w, h, y):
+            notes.append(f'record {k}: {px} x {ph} px '
+                         + ('fits its box' if (px < w and ph <= h) or scrolls else 'keeps its box')
+                         + f' {w} x {h} ({BOX_FUNCS[func]} at word {iw + 4:#x})' + scrolls + portrait)
             continue
         if fit:
             set_push(scene.block.script, iw, need_w); set_push(scene.block.script, ih, need_h)
+            if need_y != y:
+                iy = iw - 1         # the y push is the word before the width push
+                assert struct.unpack_from('<I', scene.block.script, 0x1C + 4 * iy)[0] == 0x12 << 24 | y
+                set_push(scene.block.script, iy, need_y)
             notes.append(f'record {k}: box {w} x {h} -> {need_w} x {need_h} for {px} x {ph} px'
-                         f' ({BOX_FUNCS[func]} at word {iw + 4:#x})' + scrolls
+                         f' ({BOX_FUNCS[func]} at word {iw + 4:#x})' + scrolls + portrait
                          + (f'; note: x {x} places the box next to an actor, so whether it stays on the screen'
                             f' can only be checked in the game' if 8 <= x <= 15 else
                             f'; WARNING: x {x} + width {need_w} runs off the {SCREEN_W}-pixel screen' if x + need_w > SCREEN_W - 16 else ''))
