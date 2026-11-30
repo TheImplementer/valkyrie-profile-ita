@@ -115,6 +115,18 @@ line wraps. The rest was checked by reading the built disc back and by measuring
 is wider than the widest English one (293 pixels), and each keeps its number of lines. The file grew
 from 386,557 to 386,229 bytes of its 387,072 (the font from 76 to 86 glyphs).
 
+## The HUD pictures (stream 0)
+
+Stream 0 is a 256 x 256 4-bit TIM with 16 palettes: the digits and words of the chapter and period
+counters, the START, OPEN and ReTry buttons, crystals, and a tiny ASCII font. Its English words
+("Chapter", "Period", "Periods remaining until End of World") are pictures, so `vp_worldmap_hud.py`
+redraws them from `worldmap_hud.txt`, each inside its English ink box, and `build` writes the
+stream back with the text. Palette 3 is a grey ramp, so for the plain words the index is the ink
+coverage (1-15); the italic "Chapter Period" is index 1 inside a ring of 13. Where the game shows
+each piece wasn't seen: the free world map comes after Arngrim's opening events, further than a
+headless run gets. (A new game reaches the sky lesson at about frame 34,000 with CROSS every 90
+frames, walking LEFT at Valhalla's balcony around frame 15,000, and START at 34,600.)
+
 ## Not known yet
 
 * **Streams 40-66:** what groups 3 to 10 hold.

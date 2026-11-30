@@ -92,6 +92,7 @@ vslz = _load('vp_slz')
 vdisc = _load('vp_disc')
 vtitle = _load('vp_title_menu')
 vlabels = _load('vp_battle_labels')
+vhud = _load('vp_worldmap_hud')
 vmenu = _load('vp_menu_text')
 vbattle = _load('vp_battle_text')
 vwm = _load('vp_worldmap_text')
@@ -859,12 +860,14 @@ class EditFiles:
 
     def __init__(self, paths):
         self.edits = []; self.table_edits = []; self.title = None; self.worldmap = {}; self.system = {}
-        self.camp_tabs = {}; self.boxes = {}; self.results = {}
+        self.camp_tabs = {}; self.boxes = {}; self.results = {}; self.hud = {}
         for path in paths:
             if vtitle.is_title_edit_file(path):
                 self.title = vtitle.read_edit_file(path)
             elif vlabels.is_edit_file(path):
                 self.results.update(vlabels.read_edit_file(path))
+            elif vhud.is_edit_file(path):
+                self.hud.update(vhud.read_edit_file(path))
             elif vwm.is_edit_file(path):
                 self.worldmap.update(vwm.read_edit_file(path))
             elif vtabs.is_edit_file(path):
@@ -886,7 +889,7 @@ class EditFiles:
 
     def build_args(self):
         return dict(table_edits=self.table_edits, title=self.title, worldmap=self.worldmap, system=self.system,
-                    camp_tabs=self.camp_tabs, boxes=self.boxes, results=self.results)
+                    camp_tabs=self.camp_tabs, boxes=self.boxes, results=self.results, hud=self.hud)
 
 
 def apply_edits(s, recs, db_get, origin=''):
@@ -1003,7 +1006,7 @@ def build_tables(arc, dirw, table_edits, link, patches, log=print):
 
 
 def build_image(disc, arc, dirw, names, edits, output, fit=False, log=print, table_edits=(), link=True,
-                title=None, worldmap=None, system=None, camp_tabs=None, boxes=None, results=None):
+                title=None, worldmap=None, system=None, camp_tabs=None, boxes=None, results=None, hud=None):
     """edits: [(origin label, scene id, {record: text})]; table_edits: [(origin label, menu or battle
     table key ('2175', '1806.1'), {message id: text})]; system: {record 0-13: text}, written into
     every scene; camp_tabs: {tab label message id: box width}; boxes: {scene: {record: (width,
@@ -1057,8 +1060,9 @@ def build_image(disc, arc, dirw, names, edits, output, fit=False, log=print, tab
             f'({sys_stats["scenes"]} with no other edits'
             + (f'; the least room left is {tightest[0]} bytes, scene {tightest[1]:#x}' if tightest else '') + ')')
     menus, accents, title_patches = build_tables(arc, dirw, table_edits, link, patches, log)
-    if worldmap:
-        done = vwm.build(types.SimpleNamespace(**globals()), arc, dirw, names, worldmap, db_get, log)
+    if worldmap or hud:
+        done = vwm.build(types.SimpleNamespace(**globals()), arc, dirw, names, worldmap or {}, db_get, log,
+                         hud=hud)
         if done:
             wm, packed, room = done
             _patch_sectors(arc, wm.first, wm.end, packed, room, patches)

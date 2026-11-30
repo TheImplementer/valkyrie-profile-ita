@@ -225,11 +225,16 @@ def read_edit_file(path):
     return recs
 
 
-def build(ed, arc, dirw, names, recs, db_get, log=print, origin='world map'):
-    """Apply {message id: text}; returns (WorldMapText, file bytes, room) or None if nothing changed."""
+def build(ed, arc, dirw, names, recs, db_get, log=print, origin='world map', hud=None):
+    """Apply {message id: text}, and redraw the HUD words {name: text} (vp_worldmap_hud.py) in
+    stream 0; returns (WorldMapText, file bytes, room) or None if nothing changed."""
     wm = WorldMapText(ed, arc, dirw, names)
     changed = wm.apply(recs, db_get, f'{origin}: ')
-    if not changed:
+    if hud:
+        log(f'{origin}: HUD pictures (stream 0):')
+        vhud = _load('vp_worldmap_hud')
+        wm.file.set_stream(vhud.STREAM, vhud.patch_tim(wm.file.unpacked(vhud.STREAM), hud, log))
+    if not changed and not hud:
         log(f'{origin}: no changes'); return None
     packed, room = wm.repack()
     if len(packed) > room:

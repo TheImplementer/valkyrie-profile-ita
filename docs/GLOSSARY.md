@@ -459,6 +459,17 @@ redrawn in the same serif italic at the English picture's size. The Japanese lin
 | Total Experience | Esperienza totale | |
 | Purify Completion (the banner when a battle is won) | Purificazione compiuta | Over its Japanese 浄化完了, which stays. Squeezed to 76% of its width. |
 
+## World map HUD (`worldmap_hud.txt`)
+
+The world map's counters are pictures too (`vp_worldmap_hud.py`, file 4797 stream 0). Each word is
+redrawn inside the English word's box; the Japanese row and the START, OPEN and ReTry buttons stay.
+
+| English | Italian | Note |
+|---|---|---|
+| Chapter (large, and italic) | Capitolo | |
+| Period (after the digits, and italic) | Periodo | The serif one has a 49-px box: squeezed to 69%. |
+| Periods remaining until End of World | Periodi alla fine del mondo | "Mancano N periodi alla fine del mondo" in spirit; shorter than the English. |
+
 ## Lines shortened to fit a fixed box
 
 Menu labels are drawn at fixed places, and some dialogue boxes have a fixed width that the build

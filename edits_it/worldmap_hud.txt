@@ -1,0 +1,7 @@
+# Valkyrie Profile world map HUD: the words in the world map's counter pictures (vp_worldmap_hud.py).
+# One "name = text" line per word; each is redrawn inside the English word's box, squeezed if wider.
+chapter = Capitolo
+period = Periodo
+italic_chapter = Capitolo
+italic_period = Periodo
+end_of_world = Periodi alla fine del mondo
