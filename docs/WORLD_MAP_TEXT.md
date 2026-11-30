@@ -122,10 +122,16 @@ counters, the START, OPEN and ReTry buttons, crystals, and a tiny ASCII font. It
 ("Chapter", "Period", "Periods remaining until End of World") are pictures, so `vp_worldmap_hud.py`
 redraws them from `worldmap_hud.txt`, each inside its English ink box, and `build` writes the
 stream back with the text. Palette 3 is a grey ramp, so for the plain words the index is the ink
-coverage (1-15); the italic "Chapter Period" is index 1 inside a ring of 13. Where the game shows
-each piece wasn't seen: the free world map comes after Arngrim's opening events, further than a
-headless run gets. (A new game reaches the sky lesson at about frame 34,000 with CROSS every 90
-frames, walking LEFT at Valhalla's balcony around frame 15,000, and START at 34,600.)
+coverage (1-15); the italic "Chapter Period" is index 1 inside a ring of 13.
+
+**Seen in TinyPSX:** the chapter card that opens the world map shows the large "Chapter", the
+serif "Period" and the bottom line ("Capitolo - 0", "Periodo 0 / 30", "222 Periodi alla fine del
+mondo"), in the English places. The italic "Chapter Period" wasn't on that screen. To get there
+headless, use the scene-jump recipe with story state D0 = 0, D1 = 0xFF (`set mem 0x801e5ca8 = 0xff00 w`)
+and jump to scene 0x800, the engine's world map, as a storyline's END step does: the card is up
+about 450 frames later, then the free flight with its minimap. (A new game played with CROSS every
+90 frames, walking LEFT on Valhalla's balcony around frame 15,000 and pressing START at 34,600,
+reaches the sky lesson and the parchment map, but stalls in Arngrim's forest fight at frame 42,000.)
 
 ## Not known yet
 

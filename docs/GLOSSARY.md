@@ -467,7 +467,7 @@ redrawn inside the English word's box; the Japanese row and the START, OPEN and 
 | English | Italian | Note |
 |---|---|---|
 | Chapter (large, and italic) | Capitolo | |
-| Period (after the digits, and italic) | Periodo | The serif one has a 49-px box: squeezed to 69%. |
+| Period (after the digits, and italic) | Periodo | The serif one has a 49-px box: squeezed to 69%. Checked on the chapter card in TinyPSX. |
 | Periods remaining until End of World | Periodi alla fine del mondo | "Mancano N periodi alla fine del mondo" in spirit; shorter than the English. |
 
 ## Lines shortened to fit a fixed box
