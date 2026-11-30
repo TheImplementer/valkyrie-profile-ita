@@ -37,7 +37,7 @@ dimenticare<3:0c>... <3:03>tutto<3:0c>...<17:7800>
 <5><3:03><18> Che differenza c'è tra scegliere un servo<3:04>
 <5>e cogliere un fiore?<17:b400>
 @@ 23
-<5><3:03><18>Non sei forse soltanto una dea della morte!?<17:7800>
+<5><3:03><18>Non sei solo una dea della morte!?<17:7800>
 @@ 24
 <5><3:03><18>Stavo cogliendo anime<3:03>
 <5>come se fossero fiori?<17:b400>

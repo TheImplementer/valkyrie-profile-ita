@@ -2,6 +2,6 @@
 
 @@ 14
 Le Fiamme del Purgatorio
-sono state spente.
+si sono spente.
 @@ 15
 <5>Hai trovato Elisir Nobile.

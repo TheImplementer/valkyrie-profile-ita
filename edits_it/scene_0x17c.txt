@@ -2,7 +2,7 @@
 
 @@ 14
 Le Fiamme del Purgatorio
-sono state spente.
+si sono spente.
 @@ 15
 Hai trovato le Fiamme
 del Purgatorio.

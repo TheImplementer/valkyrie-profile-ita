@@ -18,7 +18,7 @@ medicina per curare i miei occhi<3:0c>・・・
 「Capisco.
 @@ 18
 <19:ffff>Sacerdote shintoista
-「Poco fa è venuto un giovane.
+「Tempo fa è venuto un giovane.
 Sulle prime l'ho scambiato per te.
 @@ 19
 <19:ffff>Ai
@@ -44,6 +44,6 @@ sapeva che saresti venuta qui,
 no?
 @@ 25
 <19:ffff>Sacerdote shintoista
-「Davvero, i gemelli sono una meraviglia.
+「Davvero, i gemelli sono un mistero.
 @@ 26
 <5>Santuario delle Pleiadi

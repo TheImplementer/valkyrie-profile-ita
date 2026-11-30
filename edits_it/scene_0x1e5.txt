@@ -57,7 +57,7 @@ di accettare il tuo patto.
 che cerca di trattare con gli uomini.
 @@ 29
 <19:ffff>Orco
-「<3:ff>Ha<3:04> Ha<3:ff> Ha<3:ff> Ha<3:04> Ha<3:14>!<3:03>
+「<3:ff>Ah<3:04> Ah<3:ff> Ah<3:ff> Ah<3:04> Ah<3:14>!<3:03>
 È perché<3:28>
 <3:04>metti il sangue prima di tutto
 che non ti stanchi mai
@@ -65,7 +65,7 @@ di vederlo?
 @@ 30
 <19:ffff>Orco
 「<3:0c>・・・<3:04>È tipico di un cuore umano.
-<3:03>E ora è il cuore di un demone.
+<3:03>E ora è il cuore di un Orco.
 @@ 31
 <19:ffff>Orco
 「Io e te siamo una cosa sola!!
@@ -79,7 +79,7 @@ Il mio corpo era solo un recipiente.
 l'Orco<3:0c>・・・?
 @@ 34
 <19:ffff>Valkyrie
-「Qui non ci sono demoni<3:28>.<3:ff>
+「Qui non c'è nessun Orco<3:28>.<3:ff>
 Stavi solo affrontando
 il tuo stesso cuore.
 @@ 35

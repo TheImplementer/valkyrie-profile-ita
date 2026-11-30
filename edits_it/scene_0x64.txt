@@ -81,7 +81,7 @@ per me, eppure <7:0b>-<7:01>
 「Quella statua?
 @@ 35
 <19:0100>Arngrim
-「È un regalo di Sua Altezza<3:3c>.<3:ff>
+「È un regalo di Sua Maestà<3:3c>.<3:ff>
 La danno a chi uccide più
 gente in battaglia.
 @@ 36
@@ -154,9 +154,9 @@ per qualche giorno.
 「E la Principessa?
 @@ 58
 <19:0000>Arngrim
-「Salterà, credo<3:0c>・・・<3:ff>
+「Salta tutto, credo<3:0c>・・・<3:ff>
 @@ 59
-<5><3:03><18>Il nostro<3:04> pacco?<17:c800>
+<5><3:03><18>Il nostro<3:04> carico?<17:c800>
 @@ 60
 <19:ffff>Roland
 「Era da tanto che non

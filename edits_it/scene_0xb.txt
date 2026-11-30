@@ -94,8 +94,8 @@ e ora vuoi tornare a casa?<17:b400>
 @@ 36
 <18><3:03>Lo sai benissimo<3:0c>...<17:7800>
 @@ 37
-<18><3:04>Già,<3:1e> <3:03>beh, io ho perso ogni speranza
-<3:04>tanto tempo fa.<17:b400>
+<18><3:04>Già,<3:1e> <3:03>beh, io quella speranza l'ho
+<3:04>persa tanto tempo fa.<17:b400>
 @@ 38
 <19:ffff>Celia
 「Kashell<3:1e>, <3:ff>Bartos<3:1e>,<3:ff>

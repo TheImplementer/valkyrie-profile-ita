@@ -27,7 +27,7 @@ Ma nel tuo cuore
 c'è ancora lei<7:0b>-<7:01>
 @@ 20
 <19:ffff>Claire
-「Siete in ritardo<3:1e>, <3:ff>ragazzi.
+「Sono in ritardo<3:1e>, <3:ff>quei due.
 @@ 21
 <19:ffff>Cittadino
 「Dovete andarvene da qui<3:1e>!<3:ff>

@@ -69,7 +69,7 @@ Barbarossa
 Non dire assurdità<3:0c>・・・<3:ff>
 @@ 26
 Valkyrie
-「Ho portato questo con me.
+「Mi è stata affidata questa.
 @@ 27
 Barbarossa
 「<3:0c>・・・<3:ff>Quella<3:1e>, <3:ff>non può essere<3:1e>,<3:ff>
@@ -118,12 +118,12 @@ tempo, ma non avete considerato quanto
 siano saldi i legami tra il Re e la Regina.
 @@ 35
 Valkyrie
-「I pensieri superano i confini del tempo.
+「I sentimenti superano i confini del tempo.
 @@ 36
 Valkyrie
 「Ho sentito tirare le catene
 della mia anima e sono tornata qui.<page>
-Lo sentite, non è vero<3:32>?<3:ff>
+Mi sentite, non è vero<3:32>?<3:ff>
 Maghi immondi!!
 @@ 37
 Dallas
@@ -161,9 +161,9 @@ Walther
 non credo ne sarebbe contento.
 @@ 45
 Valkyrie
-「<3:0c>・・・<3:ff>Dentro il castello<3:32>.<3:ff>
-Non ci vorrà molto<3:28>.<3:ff>
-Ridurrò questo castello in polvere.
+「<3:0c>・・・<3:ff>Siete nel castello<3:32>.<3:ff>
+Aspettatemi<3:28>.<3:ff>
+Vi ridurrò subito in polvere.
 @@ 46
 Barbarossa
 「Impossibile<3:28>!<3:ff>
@@ -174,7 +174,7 @@ e gli renderò la gloria di un tempo!!
 @@ 47
 Valkyrie
 「Ah, ora capisco<3:32>.<3:ff>
-Sono i tuoi pensieri di vendetta
+È la tua ossessione
 a legarti a questo luogo.
 Eppure ti dico che tutto è finito.
 @@ 48
@@ -186,7 +186,7 @@ La ricerca della perfezione non ha fine!!
 @@ 49
 Valkyrie
 「Per salvarlo, dobbiamo spezzare le catene
-dell'attaccamento che lo legano qui<3:0c>・・・<3:ff>
+dell'ossessione che lo legano qui<3:0c>・・・<3:ff>
 Ma la questione è come.
 @@ 50
 Valkyrie

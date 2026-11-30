@@ -14,14 +14,14 @@
 「Nanami!
 @@ 17
 <19:ffff>Minayo
-「Onorati genitori,
-vi prego, accettate questo.
+「Vi prego,
+accettate questo.
 @@ 18
 <5><3:00>Hai trovato Dragonbane.
 @@ 19
 <19:ffff>Minayo
-「Non dimenticherò mai quel
-che hai fatto per me, Nanami<3:1e>.<3:ff>
-Prego per un tuo viaggio sicuro.
+「Non vi dimenticherò mai,
+finché avrò vita<3:1e>.<3:ff>
+Prego per il vostro viaggio.
 @@ 20
 <5>Santuario delle Pleiadi

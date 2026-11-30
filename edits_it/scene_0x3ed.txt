@@ -12,10 +12,10 @@ Che potere!<3:2d> <3:04>Meraviglioso!<12:fe0b><17:7800><page>
 @@ 16
 <19:0000>Loki
 <3:04>「<18>Non piangere<3:14> <3:04>mia bella<12:030c><3:3c>.<3:03>
-<18>Io e te<3:0f> <3:03>siamo<3:0f> <3:03>una cosa sola.<12:040c><17:7800>
+<18>Io e te<3:0f> <3:03>siamo<3:0f> <3:03>proprio uguali.<12:040c><17:7800>
 @@ 17
 <19:0100>Valkyrie
-<3:04>「<18>Li sento.<12:050c><17:7800>
+<3:04>「<18>Le sento.<12:050c><17:7800>
 @@ 18
 <19:0000>Loki
 <3:03>「<18>Cosa?<12:060c><17:7800>

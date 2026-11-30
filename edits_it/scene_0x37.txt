@@ -24,7 +24,7 @@ Vuoi la tua percentuale, giusto?<page>
 Questo è il territorio
 della famosissima
 Gilda dei Ladri di Villnore.<page>
-Nessuno osa sfidarci!
+Nessuno osa sfidarvi!
 @@ 19
 <19:0100>Agente
 「Torna domani<3:28>.<3:ff>

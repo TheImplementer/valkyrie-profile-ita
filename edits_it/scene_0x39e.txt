@@ -9,11 +9,11 @@ Questa è la Macchina del Tempo?
 @@ 16
 <3:05>Che c'è?<17:7800>
 @@ 17
-<3:05>Ho capito una cosa interessante.<17:7800>
+<3:05>Mi è venuta un'idea interessante.<17:7800>
 @@ 18
-<3:05>Una cosa interessante?<17:7800>
+<3:05>Un'idea interessante?<17:7800>
 @@ 19
-<3:05>Se riusciamo a farlo bene,
+<3:05>Se tutto va bene,
 potremo spedire quella cagna ripugnante
 oltre i confini del tempo <7:08>-<7:01><17:7800>
 @@ 20

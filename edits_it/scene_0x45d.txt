@@ -54,11 +54,11 @@ La vera Valkyrie・・・
 Che cosa le hai fatto!!
 @@ 25
 <19:0100>???
-「Non mi hai sentito<3:1e>?<3:ff>
-Non costringermi a dirtelo una terza volta.
-Giurami obbedienza, subito.
+「Non mi avete sentito<3:1e>?<3:ff>
+Non costringetemi a dirvelo una terza volta.
+Giuratemi obbedienza, subito.
 Sono la figlia maggiore, Hrist<3:28>.<3:ff>
-Mia sorella Lenneth, che conosci così bene,
+Mia sorella Lenneth, che conoscete così bene,
 non tornerà in questo mondo!
 @@ 26
 <19:ffff>Mystina
@@ -90,7 +90,7 @@ al compito.
 @@ 32
 <19:ffff>Mystina
 「Anch'io<3:1e>!<3:ff>
-Anche se me l'avessi chiesto tu,
+Se a chiedermelo fossi stata tu,
 non mi sarei mai unita a te!
 Obbedirti<3:1e>?!<3:ff>
 Ma stai SCHERZANDO!!

@@ -13,7 +13,7 @@ un guardone.
 @@ 16
 <19:0000>Mystina
 「Da quanto tempo<3:1e>.<3:ff>
-Ti va un drink?
+Ti va un bicchiere?
 @@ 17
 <19:0000>Mystina
 「Comunque, come hai fatto

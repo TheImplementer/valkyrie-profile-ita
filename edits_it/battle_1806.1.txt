@@ -605,7 +605,7 @@ Pozione dell'Invisibilità
 @@ 0x0951
 Acqua Santa
 @@ 0x0952
-Acquavite
+Grappa
 @@ 0x0953
 Santa Reliquia
 @@ 0x0954

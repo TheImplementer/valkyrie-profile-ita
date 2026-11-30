@@ -50,7 +50,7 @@ Sbrigati a prendere il secchio!<17:d200>
 <3:03>così crudeli con lei<3:0c>... <17:b400>
 @@ 27
 <19:ffff>Lucian
-「<18><3:03>Ma Platina si arrabbiava quando
+「<18><3:03>Ma a Platina dispiaceva quando
 <3:03>ne parlavo male,<3:0a>
 <3:03>quindi cercavo di tacere<3:0c>... <17:b400>
 @@ 28
@@ -119,7 +119,7 @@ perché sei così triste?
 「Qui non c'è dove alloggiare:
 è come dormire all'aperto<3:1e>.<3:ff>
 Sono abituata ad arrangiarmi, ma...
-<3:0c>・・・<3:ff>Neanche tu sei in viaggio, vero<3:14>?<3:ff>
+<3:0c>・・・<3:ff>Anche tu in viaggio... no, vero<3:14>?<3:ff>
 Noi ragazze dobbiamo restare unite!
 @@ 46
 <5>Villaggio di Coriander

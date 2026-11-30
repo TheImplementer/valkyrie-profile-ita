@@ -50,7 +50,7 @@ per spostarsi in fretta.
 <5>tasto direzionale diagonale su *diagonale giù
 @@ 25
 <19:0000>Freya
-「Vedi quel forziere<3:28>,<3:ff>
+「Vedi quel forziere<3:28>?<3:ff>
 Riesci a prenderlo?
 @@ 26
 <19:0100>Freya
@@ -59,10 +59,10 @@ una trappola. Le trappole sono
 di tre tipi principali.
 Ognuna si evita in modo diverso.<page>
 Puoi saltare<3:28>,<3:ff> abbassarti<3:28>,
-<3:ff>oppure andartene, ma qual è
+<3:ff>oppure allontanarti, ma qual è
 il metodo migliore qui<3:0c>・・・<3:ff>?<page>
 Per il momento
-ti consiglio di andartene
+ti consiglio di allontanarti
 il più in fretta possibile.
 @@ 27
 <5>Hai trovato Seme di Ortaggio.

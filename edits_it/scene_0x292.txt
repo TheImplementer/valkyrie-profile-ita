@@ -2,8 +2,8 @@
 
 @@ 14
 Statua di donna.
-Una pietra sembra poter entrare
-nella cornice. C'è un foro.
+Ha un foro sulla fronte: sembra
+fatto per inserirvi una pietra.
 @@ 15
 <3:00>Quale pietra vuoi inserire?
 @@ 16

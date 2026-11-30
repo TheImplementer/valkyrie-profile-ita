@@ -36,7 +36,7 @@ Vampiro nobile
 desistere.
 @@ 21
 Vampiro nobile
-「Come immaginavo.<page>
+「Non mi aspettavo di meno.<page>
 Ma, se possibile,
 tornate da dove siete venuta.
 Sarebbe nell'interesse di entrambi.
@@ -64,7 +64,7 @@ Valkyrie
 「Tu!!
 @@ 26
 Vampiro nobile
-「Vedo che vi date da fare<3:32>.<3:ff>
+「Datevi pure da fare<3:32>.<3:ff>
 Ah, ah, ah!!
 @@ 27
 <5>Hai trovato Minerale di Mithril.

@@ -7,10 +7,10 @@ affrontalo e colpiscilo con la spada.
 Qualsiasi contatto è uno scontro,
 ma non si sa mai chi colpirà per primo. 
 @@ 15
-<3:00><5>Colpo di spada・・・pulsante ○
+<3:00><5>Colpo di spada・・・tasto ○
 @@ 16
-<3:00><5>Colpo di spada・・・pulsante ✕
+<3:00><5>Colpo di spada・・・tasto ✕
 @@ 17
-<3:00><5>Colpo di spada・・・pulsante △
+<3:00><5>Colpo di spada・・・tasto △
 @@ 18
-<3:00><5>Colpo di spada・・・pulsante □
+<3:00><5>Colpo di spada・・・tasto □

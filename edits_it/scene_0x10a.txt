@@ -6,9 +6,9 @@
 pronto.
 @@ 15
 <19:0100>Brahms
-「Non sarai venuta<3:0c>・・・<3:ff>
+「Non sei venuta<3:0c>・・・<3:ff>
 a chiudere i conti
-con me?
+con me, vero?
 @@ 16
 <19:0000>Valkyrie
 「Cosa<3:0c>・・・<3:ff>?
@@ -17,7 +17,7 @@ con me?
 「Valkyrie.
 Che cosa ti è successo?
 Non ti ricordi di me<3:0c>・・・<3:ff>
-figuriamoci di tua sorella?
+e nemmeno di tua sorella?
 @@ 18
 <19:0000>Valkyrie
 「<3:0c>・・・<3:ff>Che cosa stai dicendo?
@@ -95,7 +95,7 @@ che abita questo recipiente... non è
 la vera Valkyrie.
 @@ 35
 <19:0100>Hrist
-「<3:0c>・・・<3:ff>Non te l'avevo già detto?
+「<3:0c>・・・<3:ff>Non ve l'avevo già detto?
 Noi tre siamo una cosa sola.
 Quale di noi sia la Valkyrie
 "vera"<3:0c>・・・<3:ff>
@@ -128,7 +128,7 @@ se non vi dispiace.
 @@ 42
 <19:0000>Brahms
 「Questo è ciò che so.<page>
-Hrist, sorella maggiore delle tre dee del fato...
+Hrist, la maggiore delle tre dee del fato...
 Quel recipiente non può esprimere i tuoi veri
 poteri. È evidente che dormi ancora, e non ti sei
 destata del tutto. Forse era troppo presto
@@ -158,7 +158,7 @@ non trovi?
 「Cosa?
 @@ 49
 <19:0000>Brahms
-「Che tu e io ci ritrovassimo
+「Che tu e io ci ritroviamo
 alleati contro Hrist...
 Suvvia, rimettiamola a dormire
 ancora per un po'.<page>
@@ -179,7 +179,7 @@ Comunque non c'entra niente
 con quello che sono adesso.
 @@ 53
 <19:0100>Brahms
-「Heh<3:1e>. <3:ff>Già<3:0c>・・・<3:ff>hai ragione.
+「Eh<3:1e>. <3:ff>Già<3:0c>・・・<3:ff>hai ragione.
 Per te, ciò che sei adesso
 deve essere tutto.
 @@ 54
@@ -195,7 +195,7 @@ come in passato<3:0c>・・・<3:ff>
 「<3:0c>・・・<3:ff>Che tipo strambo.
 @@ 57
 <19:ffff>Lezard
-「Be', è meglio sbrigarci.
+「Beh, è meglio sbrigarci.
 @@ 58
 <19:0000>Mystina
 「Giusto.

@@ -31,18 +31,18 @@ piangere i bambini...
 <19:ffff>Celia
 「<3:0c>・・・<3:ff>Forse hai ragione<3:1e>.<3:ff>
 Magari dovremmo curarla una volta
-fuori città<7:0b>-<7:01>
+fuori dal villaggio<7:0b>-<7:01>
 @@ 22
 <3:00>???<3:ff>
 「<3:06>Avevo in mente di risvegliare quella
-ragazza tra cent'anni...<3:ff><17:b400>
+bambina tra cent'anni...<3:ff><17:b400>
 @@ 23
 <3:00>???<3:ff>
 「<3:06>come ricompensa per avermi liberato.<3:ff><17:b400>
 @@ 24
 <3:00>???<3:ff>
-「<3:06>Non sarebbe stato
-piacevole...?<3:ff><17:b400>
+「<3:06>Non sarebbe stata
+più felice...?<3:ff><17:b400>
 @@ 25
 <19:ffff>Kashell
 「Bastardo<3:32>! <3:ff>Fatti avanti

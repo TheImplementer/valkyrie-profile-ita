@@ -18,7 +18,7 @@ Mi piace aiutare come posso.
 cercare ancora.
 @@ 18
 <19:ffff>Fuyuki
-「Perché no?
+「Perché?
 @@ 19
 <19:ffff>Fuyuki
 「Non vuoi vedere tuo padre<3:1e>?<3:ff>
@@ -59,9 +59,9 @@ Dove vai!?
 「Conoscete una grotta
 detta "specchio oscuro"?
 @@ 29
-<19:ffff>Locandiere
+<19:ffff>Locandiera
 「<3:0c><3:ff>Hmmm<3:1e>...<3:ff>
 No, non credo.
 @@ 30
-<19:ffff>Locandiere
+<19:ffff>Locandiera
 「Desiderate una camera?

@@ -7,7 +7,7 @@ una minaccia per me,
 devo ammetterlo.
 @@ 15
 <19:ffff>Valkyrie
-「<18><3:03>Ti va di
+「<18><3:03>Non desideri
 viaggiare con noi?<12:fc0a><17:5000>
 @@ 16
 <19:ffff>Mystina

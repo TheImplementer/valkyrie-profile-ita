@@ -4,6 +4,6 @@
 Statua di donna.
 C'è scritto qualcosa.<page>
 <5>"La via si apre"
-<5>"davanti al Guardiano."
+<5>"dopo il Guardiano."
 @@ 15
 <5>Hai trovato Shield Critical.

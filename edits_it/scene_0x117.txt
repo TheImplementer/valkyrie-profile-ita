@@ -5,4 +5,4 @@
 @@ 15
 <5>Hai trovato Lapislazzuli.
 @@ 16
-<5>Hai trovato Warhammer
+<5>Hai trovato Warhammer.

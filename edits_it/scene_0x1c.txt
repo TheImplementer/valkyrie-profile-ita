@@ -51,7 +51,7 @@ la guerra<3:0f> <3:03>con loro.<12:6409><17:7800>
 <19:0100>Odin
 <3:06>「<18>Ci servono<3:0f> <3:06>dei<3:0f> <3:06>guerrieri.<12:6509><17:7800><page>
 <3:03><18>Viaggerai<3:14> <3:03>fino a Midgard,<3:1e>
-<3:03>il mondo di sotto,<3:1e> <3:03>e cercherai<3:0f>
+<3:03>il mondo inferiore,<3:1e> <3:03>e cercherai<3:0f>
 <3:03>anime umane <3:04>degne.<12:6609><17:7800>
 @@ 25
 Valkyrie

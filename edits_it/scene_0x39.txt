@@ -36,12 +36,12 @@ di uccidersi!?
 @@ 22
 <5>Locanda
 @@ 23
-<5>Residenza
+<5>Casa privata
 @@ 24
 <5>Spiaggia
 @@ 25
 <19:ffff>Donna
-「Strano<3:0c>...<3:ff> Un viaggiatore d'oltremare<3:1e>!<3:ff>
+「Strano<3:0c>...<3:ff> Una viaggiatrice d'oltremare<3:1e>!<3:ff>
 Hai-Lan è diventata un posto tranquillo.
 Voglio dire, rispetto ai tempi
 delle guerre con le sirene.

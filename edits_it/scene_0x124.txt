@@ -40,7 +40,7 @@ liberazione della vostra anima<3:14>,<3:03> e
 verrete ora<3:0c> <3:05>davanti a me<3:ff>!!<17:3c00>
 @@ 23
 <19:0000>Lezard
-「Che diritto avete voi, burattini,
+「Che diritto avete voi, marionette,
 di attaccare un umano?
 @@ 24
 <19:0000>Lezard
@@ -51,8 +51,8 @@ piccolo intermezzo sia finito.
 「Alt!
 @@ 26
 Kashell
-「<18><3:04>Sei forse un filo d'erba<3:28>,<3:03>
-portato dal vento?!<17:7800>
+「<18><3:04>Sei solo un filo d'erba<3:28>,<3:03>
+che si piega al vento?!<17:7800>
 @@ 27
 Celia
 「<18><3:03>Sembra una frase di Arngrim.<17:4600>
@@ -93,8 +93,8 @@ davvero un guaio.<17:b400>
 「Ah sì<3:1e>?<3:ff> Perché?<17:9600>
 @@ 37
 <19:ffff>Lezard
-「Sai di cosa sono
-responsabili gli elfi, vero?<17:0401>
+「Sai qual è il compito
+degli elfi, vero?<17:0401>
 @@ 38
 <19:ffff>Mystina
 「Sì, sì, proteggono Yggdrasil,<17:5e01><page>
@@ -109,7 +109,7 @@ appassisse e morisse, morirebbe anche il mondo.<17:a401>
 a teologia ascoltavo.<17:9600>
 @@ 41
 <19:ffff>Lezard
-「Ascoltami e basta, ti prego<3:32>.<3:ff><17:8c00><page>
+「Ascoltami un attimo, ti prego<3:32>.<3:ff><17:8c00><page>
 Durante lo sviluppo dei miei
 omuncoli ho scoperto qualcosa
 di molto interessante...<17:2c01>

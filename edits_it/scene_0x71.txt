@@ -9,8 +9,8 @@
 「Ah, immaginavo che prima o poi
 ti saresti fatto vivo.<page>
  Avresti fatto meglio a scappare<3:0c>...<3:ff>
-Non ti servirà a nulla
-fare scompiglio qui, giovanotto.
+Non ci guadagni nulla
+a fare scompiglio qui, giovanotto.
 @@ 15
 <19:0100>Arngrim
 「Taci<3:1e>!<3:ff>
@@ -60,7 +60,7 @@ non è vero?
 @@ 26
 <19:0100>Arngrim
 「Congiura? Ah!
-Sento che sei tu l'esperto in materia!
+Ma se l'esperto in materia sei tu!
 @@ 27
 <19:0100>Valkyrie
 「Profanatore di anime<3:0c>...<3:ff>

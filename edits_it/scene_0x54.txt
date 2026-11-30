@@ -111,8 +111,8 @@ diverso da questo piano,
 Non ti soddisfa?
 @@ 37
 <19:ffff>Lezard
-「<18><3:04>Odino<3:14> <3:04>un tempo era un dio piuttosto
-debole<3:06> <3:05>davvero.<12:0c0c><17:7800>
+「<18><3:04>Odino<3:14> <3:04>un tempo, in verità, era
+un dio<3:06> <3:05>piuttosto debole.<12:0c0c><17:7800>
 @@ 38
 <19:ffff>Lezard
 「<18><3:04>In altre parole<3:0f>,<3:04> gli dei non crescono,

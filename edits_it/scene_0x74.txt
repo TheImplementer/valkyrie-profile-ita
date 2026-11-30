@@ -67,7 +67,7 @@ dai tuoi progressi, Jayle.
 di tutti quegli uomini <7:0b>-<7:01>
 @@ 28
 <19:0100>Jayle
-「Signore, avevate promesso di non farlo!
+「Signore, avevate promesso di non dirlo!
 @@ 29
 <19:0000>Fahn
 「Ops<3:1e>,<3:ff> scusa.
@@ -92,7 +92,7 @@ un contegno più deciso.
 <19:0100>Jayle
 「Ecco<3:1e>,<3:ff>
 vi siete scusato di nuovo!
-Ih ih ih.
+Hi hi hi.
 @@ 36
 <19:0000>Fahn
 「Ah, è vero<3:3c>.<3:ff>

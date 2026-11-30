@@ -29,7 +29,7 @@ il tuo cuore vacilla.
 @@ 20
 <19:0100>Lucian
 「Incredibile<3:0c>...
-Con te non si può nascondere niente.
+A te non si può nascondere niente.
 @@ 21
 <19:0100>Lucian
 「È vero, ne sono successe tante.
@@ -43,7 +43,7 @@ Forse sono un po' confuso<3:0c>・・・<3:ff>
 「E<3:0c>・・・<3:32>
 <3:ff>La verità è<3:0c>・・・<3:ff>
 @@ 24
-<5><3:00>Domande ignote<17:7800>
+<5><3:00>Domande che affiorano<17:7800>
 @@ 25
 <5><3:00>La morte?<17:5000>
 @@ 26
@@ -73,18 +73,18 @@ dar retta a uno come te!
 「<3:0c>・・・<3:ff>Sì sì.
 @@ 34
 <19:0000>Frei
-「Be', va bene<3:0c>・・・<3:ff>
+「Beh, va bene<3:0c>・・・<3:ff>
 Non c'è nulla da nascondere <7:0b>-<7:01>
 @@ 35
-<5>I fatti noti.<17:7800>
+<5>I fatti svelati.<17:7800>
 @@ 36
 <5>Il suo vero nome<3:3c> <3:ff>
 <5>il compito che le è stato affidato<3:3c> <3:ff>
 <5>e la sua esistenza.<17:7800>
 @@ 37
-<5>Come un umano, rinascere dopo la morte<3:96>.<3:ff>
-<5>Come un dio, vivere in eterno<3:96>.<3:ff>
-<5>Come un non morto, sfuggire alla Ruota del Tempo.<17:9600>
+<5>Come un umano rinasce dopo la morte<3:96>,<3:ff>
+<5>come un dio vive in eterno<3:96>,<3:ff>
+<5>come un non morto sfugge alla Ruota del Tempo,<17:9600>
 @@ 38
 <5>Valkyrie dorme in forma umana<3:64>.<3:ff>
 <5>Quando serve, torna come dea<3:64>,<3:ff>
@@ -121,7 +121,7 @@ sarebbero solo un ostacolo.<page>
 Oh<3:1e>,<3:ff>
 mi sa che ho parlato troppo<3:0c>・・・<3:ff>
 @@ 47
-<5><3:03><18>Voglio solo scordare<3:0c>...<3:0a> <3:03>scordare<3:0c>...<3:14> <3:03>ogni<3:1e> <3:03>cosa<3:0c>...<3:ff><17:7800>
+<5><3:03><18>Voglio dimenticare<3:0c>...<3:0a> <3:03>dimenticare<3:0c>...<3:14> <3:03>ogni<3:1e> <3:03>cosa<3:0c>...<3:ff><17:7800>
 @@ 48
 <19:0000>Frei
 「Lucian<3:0c>・・・<3:32>

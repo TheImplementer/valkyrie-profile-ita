@@ -16,7 +16,7 @@
 @@ 17
 <19:ffff>Belenus
 「<3:0c>・・・<3:ff>Sto bene<3:1e>. <3:ff>
-Bene, torniamo a casa.
+Su, torniamo a casa.
 @@ 18
 <19:ffff>Asaka
 「Sì, signor Belenus.
@@ -28,7 +28,7 @@ Bene, torniamo a casa.
 @@ 20
 <5><3:03><18>Lavoravo a Villnore.<17:7800>
 @@ 21
-<5><18><3:03>Aspetta<3:14>, <3:03>non mettermi fretta<3:0c>...<17:7800>
+<5><18><3:03>Aspetta<3:14>, <3:03>non correre troppo<3:0c>...<17:7800>
 @@ 22
 <5><18><3:03>Cosa facevo?<3:0f>
 <5><3:03>Ah, niente di così brutto.<3:0f>.

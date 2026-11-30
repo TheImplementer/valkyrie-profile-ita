@@ -19,7 +19,7 @@ ser Arngrim!
 「Hmpf.
 @@ 17
 <19:0000>Re
-「A voi dono un premio
+「A te dono un premio
 in denaro e questa statua.
 @@ 18
 Re
@@ -53,7 +53,7 @@ Siete proprio un re da poco.
 @@ 26
 <19:0000>Re
 「Cosa<3:0c>・・・<3:ff>
-Cosa state<3:0c>・・・<3:ff>
+Cosa stai<3:0c>・・・<3:ff>
 @@ 27
 <19:0100>Arngrim
 「Non ho tempo per questa farsa!!

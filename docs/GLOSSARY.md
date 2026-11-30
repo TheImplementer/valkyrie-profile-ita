@@ -55,7 +55,7 @@ here, so this file is never built into the disc.)
 | vessel (for a god's soul) | recipiente (Recipiente degli Dei) | "true vessel" (Hrist's own body) is "vero involucro". |
 | man-made lifeform; puppet; soul transfusion | forma di vita artificiale; marionetta; trasfusione dell'anima | |
 | Master Lezard; Headmistress Lorenta; Lady Lorenta | maestro Lezard; preside Lorenta; la signora Lorenta | Lezard to Valkyrie: "mia amata", "dama del mio cuore". |
-| Student, Graduate Student, Elf (labels) | Allievo / Allieva, Allievo anziano, Elfo / Elfa | Feminine when the speaker is a woman: the birthday student (0x50 #14) and the captive elf (0x11E). |
+| Student, Graduate Student, Elf (labels) | Allievo / Allieva, Allievo anziano, Elfo / Elfa | Feminine when the speaker is a woman: the birthday student (0x50 #14), the student of 0x4D #16 and the captive elf (0x11E). The same holds for Locandiera (0x3F #29, #30), Bambina (0x2A #44) and Assassina (0x38 #20), whose Japanese lines are a woman's. |
 | Lady Lyseria, Lady Valkyrie | signora Lyseria, signora Valkyrie | Celia and Grey's storyline. Lady Freya (Loki, mocking) → la signora Freya. |
 | Cerulean Lapis | Lapislazzuli Ceruleo | "il Lapislazzuli" alone, never "Lapis". The items: Fragment of Lapis Gem → Frammento di Lapislazzuli, Lapis Lazuli → Lapislazzuli. |
 | song-maiden; songstress | fanciulla del canto; cantatrice | Hai-Lan. Merfolk → sirene; Oouzu unchanged; Shogun Koh → lo shogun Koh. |
@@ -63,7 +63,7 @@ here, so this file is never built into the disc.)
 | Pleiades Shrine; Shinto priest; ritual of ascension | Santuario delle Pleiadi; Sacerdote shintoista; rito dell'ascensione | Sacred Sword → Spada Sacra (Dragonbane, a weapon, stays English). Soul Stone → Pietra dell'Anima. |
 | Thieves' Guild | Gilda dei Ladri | Villnore Castle → Castello di Villnore; slavers → mercanti di schiavi. |
 | Madam Dolce; Auntie Dolce | signora Dolce; zia Dolce | Lucian gives Dolce *voi*. |
-| Sprite (the tutorial guide) | Spiritello | Artolian Mountain Ruins; gives Lenneth *voi*. Hints with no speaker use the infinitive ("premere il pulsante ○"). |
+| Sprite (the tutorial guide) | Spiritello | Artolian Mountain Ruins; gives Lenneth *voi*. Hints with no speaker use the infinitive ("premere il tasto ○"). A controller button is always *tasto*, in the scenes as in the menus. |
 | Memory Camp; Camp screen | Campo della Memoria; menu del Campo | "Dati" is the camp menu's Data. Experience Orb → Sfera dell'Esperienza (speech), Sfera esp. (hints). |
 | Magic Crystal; Purple Gem; Magic Gems | Cristallo Magico; Gemma Viola; Gemme Magiche | Battle pickups, not items, so translated. |
 | Special Attack Gauge; charge turn (CT); HIT | indicatore dell'attacco speciale; turni di carica (CT); HIT | Combo Guard and OVER ATTACK stay as on screen. |
@@ -95,7 +95,7 @@ Soldato, Re, Capitano (Knight Captain), Donna, Giovane, Anziano / Anziana, Avven
 Guardia, Guerriero, Esploratore, Viaggiatore, Superiore, Cittadino, Locandiere, Moglie, Padre / Madre adottiva,
 Padre di Fuyuki, Marito di Lorenta, Assassino, Sindaco, Sacerdote, Fanatico, Demone, Servo demoniaco, Mago / Maga,
 Giovane arciere, Voce di donna, Spadaccina dall'elmo piumato. Samurai stays. Monster names used as labels follow
-the battle names (see "Monster names"): Signore furioso, Signore oscuro, Sciamano drow, Servo di Hel, Drago minore, Spettro.
+the battle names (see "Monster names"): Signore furioso, Signore oscuro, Sciamano drow, Servo di Hel, Drago minore, Spettro, Elementale del fuoco (scene 0x3E7).
 
 ## Choices from the Japanese script
 
@@ -108,6 +108,30 @@ terms come from it too:
 | Old Servant (scene 0x370) | Anziana | The Japanese label is 老婆, an old woman. |
 | soul (scene 0x1E5, the mirror cave) | cuore | The Japanese is 心 (heart); "the Soul Stone" and the twins' shared soul (魂) stay *anima*. |
 | I still love her. (Lucian, 0xF #25) | Ma quello che provo non cambia. | The Japanese does not say whom he loves: kept open. |
+
+## Choices from the context pass
+
+In November 2026 every scene was read again as a conversation, in play order, against the English and
+the Japanese (local tools in `context_review/`): 212 lines changed. The rules that came out of it:
+
+* **A line quoted back repeats the earlier Italian.** Platina's last words (0x11 #20, recalled in 0x16 #47),
+  Arngrim's question to Valkyrie (0x71 #39, replayed in 0x11 #23), his blade-of-grass line (0x13 #22, quoted
+  by Kashell in 0x124 #26), Geena's sentence about the cactus (0x35 #23, heard again, voiced, in 0x38 #22),
+  Lezard's line about Odin (0x54 #37 and 0x45A #14). When one of the two is voiced, the other follows it.
+* **One thing, one word inside a storyline:** *carico* for the load Arngrim and Badrach escort; *marionette*
+  for Lezard's insult to the elves; *Orco* in the mirror cave, also where the English says "demon" (0x1E5 #30,
+  #34); *Casa privata* on every house signpost; *Gioiello di Fiamma* for the Seraphic Gate's eight "orbs"
+  (0x447 #17); *Drago zombie* as in the battle name (0xCD #14); *capitano dei cavalieri* for Fahn (0x5B #28).
+* **Who is spoken to decides the form.** Lines the English addressed to the wrong person follow the Japanese:
+  Hrist's orders to both Einherjar are plural (0x45D #25, 0x10A #35); Claire speaks about her two absent
+  friends (0x23 #20); Minayo hands the sword to the player with *voi* and no name (0x3A #17, #19); Arngrim
+  muses over his own sword instead of offering it (0x65 #20); Valkyrie tells the Dipan mages she will
+  destroy them, not the castle (0x39B #45).
+* **Sense fixed from the Japanese where the English misread it:** the statues of the Arianrod Labyrinth have
+  the hole "sulla fronte" (額 is the forehead, not a frame) and the path opens "dopo il Guardiano"; the
+  Fires of Purgatory "si sono spente" by themselves; a Purple Gem lowers CT by 1; the priest in Crell
+  Monferaigne prays for a fallen friend (0x5F #14, #15).
+* **Spellings:** *Beh* (never *Be'*); laughs as below, with no English "Ha ha" or "Heh" left.
 
 Names whose Japanese reading differs (Freya/Frei swapped, Hrist, Janus, Jelanda, Aelia) keep the English
 release's forms, like voiced lines whose English was invented: their Italian follows the English audio.
@@ -142,6 +166,11 @@ release's forms, like voiced lines whose English was invented: their Italian fol
   with Valkyrie from the start. Valkyrie greets Lyseria with *voi* (scenes 0x15C and 0x16E #14 and #16,
   polite in the Japanese) and turns to *tu* once she addresses her as a lost soul.
 * **Nanami** gives her foster parents and Valkyrie *voi*; Lucian gives Dolce *voi* ("signora Dolce").
+* **The King of Artolia** uses *tu* with Arngrim ("A te dono un premio", scene 0x72 #17, #26; そなた in the
+  Japanese), like Jelanda downward; his *voi* in #14 and #15 is plural, to all the soldiers.
+* **Shiho** is given *voi* by the courtier who praises her (scene 0x4A #15, #16, #18; 詩帆様); the soldiers
+  and Suo use *tu*. The knight who talks about armour in Crell Monferaigne gives Valkyrie *voi*
+  (scene 0x5F #16, #17), and so does Minayo (scene 0x3A).
 * **Badrach speaks colloquially** ("un sacco", "chi se ne frega", "Ci si vede!"), without dialect spellings.
 
 ## Title screen (`title_menu.txt`)
@@ -228,6 +257,7 @@ materials and kept every weapon name in English (Final Fantasy IX mixed the two)
 | Malice / Enemy / Treasure / Trap Search | Rileva Malvagi / Nemici / Tesori / Trappole | Rings. Timer Ring → Anello del Tempo, Dimension Slip → Salto Dimensionale. |
 | Orihalcon; Mithril | Oricalco; Mithril | |
 | Book of Riddles N | Libro degli Enigmi N | |
+| Aqua Vitae | Grappa | The translator's personal mark, chosen on purpose. The literal *Acquavite* already reads as a spirit in Italian; do not "correct" it. Also in scene 0x2B1 #17. |
 
 Names longer than the item list allows were shortened. The list leaves room for the 155 pixels of
 the longest English weapon name:
@@ -521,7 +551,8 @@ of all fifteen scrolls as much or more.
 ## Conventions kept from the English text
 
 * The 「 opening bracket on spoken lines, and the game's ・・・ and ... ellipses as they were.
-* Laughs are Italian: "He he he" → "Eh eh eh", "Hee hee hee" → "Hi hi hi".
+* Laughs are Italian: "He he he" and "Heh" → "Eh eh eh" and "Eh", "Ha ha" → "Ah ah", "Hee hee hee" and
+  "Tee hee" → "Hi hi hi" and "Hi hi" (a girl's giggle; a man's snicker is "Eh eh").
 * Every control code (`<3:..>` typing delays, `<12:..>` voice clips, `<17:..>` waits, `<18>`,
   `<19:..>`, `<7:..>` widths) stays where it was relative to the words it times.
 * A line with no words (only ・・・) is left out of the edit file, so it stays byte for byte as it was.

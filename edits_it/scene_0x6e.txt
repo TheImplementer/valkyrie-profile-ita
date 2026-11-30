@@ -48,7 +48,7 @@ Consegnate il carico per l'ispezione.
 「Ehi<3:1e>,<3:ff> un momento!
 @@ 25
 <5><3:03><18>Se ci ripenso adesso<3:0c>・・・<12:8809><3:32>
-<3:03><18><5>non avrei mai dovuto accettare quel pacco
+<3:03><18><5>non avrei mai dovuto accettare quel carico
 <5>senza sapere cosa contenesse<12:8909><3:5a>.<3:03>
 <18><5>Non era da me<3:0c>・・・<3:ff> <17:7800>
 @@ 26
@@ -73,11 +73,11 @@ Consegnate il carico per l'ispezione.
 <19:0100>Arngrim
 「Ehi<3:28>, <3:ff>
 che succede?
-Jelanda?
+E Jelanda?
 @@ 33
 <19:0000>Cavaliere
 「Ehm<3:28>,<3:ff>
-La principessa era svenuta, e
+la principessa era svenuta, e
 il capitano ci ha detto<3:28><3:ff>
 di darle questa medicina
 avuta da Lombert<3:0c>・・・<3:ff>
@@ -86,7 +86,7 @@ avuta da Lombert<3:0c>・・・<3:ff>
 「Ma quella è<3:0c>・・・<3:ff>
 la principessa!?
 @@ 35
-<3:03><5><18>Lombert faceva il doppio gioco.<12:9009><17:7800>
+<3:03><5><18>Lombert aveva pronte due mosse.<12:9009><17:7800>
 @@ 36
 <3:03><5><18>Sapeva che il rapimento sarebbe stato scoperto,<12:9109><3:1e>
 <3:03><18><5>così mandò della "medicina"
@@ -196,7 +196,7 @@ Valkyrie?
 @@ 66
 <19:0100>Valkyrie
 <3:04>「<18>Salvarlo<3:3c>?<3:03>
-E come pensi che potrebbe salvarsi?<17:7800>
+E come pensi che lo si possa salvare?<17:7800>
 @@ 67
 <19:0000>Jelanda
 <3:03>「<18>Eh<3:0c>・・・<3:08>

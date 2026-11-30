@@ -35,8 +35,8 @@ non hai visto i fiori
 alle porte delle case?
 @@ 20
 <19:0000>Badrach
-「Fiore<3:32>?<3:ff>
-Intendi quella vecchia cosa verde e brutta?
+「Fiori<3:32>?<3:ff>
+Intendi questa vecchia cosa verde e brutta?
 Ah già<3:28>,<3:ff>
 volevo chiedertelo.<page>
 Ma quando diavolo
@@ -50,9 +50,9 @@ Non credo che succederà mai.
 「Eh<3:1e>? <3:ff>Cactus?
 @@ 23
 <19:0100>Geena
-「Fiorisce una sola volta,
-in una notte di luna,
-e solo per poche ore.
+「Fiorisce solo una notte
+al mese, e solo
+per poche ore.
 @@ 25
 <19:0100>Geena
 「Non lo vedrai se
@@ -64,10 +64,10 @@ sbocciano, si avvererà.
 <19:0000>Badrach
 「Ah, ho capito<3:0c>・・・<3:ff><page>
 Ecco perché ti prendi cura
-di questo rottame, eh.
+di quest'erbaccia, eh.
 @@ 27
 <19:0100>Geena
-「Rottame!
+「Erbaccia!
 @@ 28
 <19:0000>Badrach
 「Ti servono così tanto i soldi?

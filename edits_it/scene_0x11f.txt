@@ -112,7 +112,7 @@ potrà cambiarlo<7:0b>-<7:01>
 「<3:08>Perché<3:0c>...<3:ff> perché doveva
 finire così<3:0c>...<3:ff>
 Aaah<3:0c>...<3:ff>
-Torna da me<3:0c>...<3:ff>
+Torna in te<3:0c>...<3:ff>
 @@ 37
 <19:0000>Lorenta
 「<3:08>Ti amo, mio<3:0c>...

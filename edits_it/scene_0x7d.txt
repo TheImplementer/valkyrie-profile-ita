@@ -22,21 +22,21 @@ Buona fortuna.
 <19:ffff>Spiritello
 「Buona fortuna.
 @@ 18
-<4:01><5>Per sapere quante volte si può usare
-<5>quest'arma in un attacco normale,
-<5>premere il pulsante ○.<4:00>
+<4:01><5>Per sapere quanti attacchi normali
+<5>permette quest'arma,
+<5>premere il tasto ○.<4:00>
 @@ 19
-<4:01><5>Per sapere quante volte si può usare
-<5>quest'arma in un attacco normale,
-<5>premere il pulsante ✕.<4:00>
+<4:01><5>Per sapere quanti attacchi normali
+<5>permette quest'arma,
+<5>premere il tasto ✕.<4:00>
 @@ 20
-<4:01><5>Per sapere quante volte si può usare
-<5>quest'arma in un attacco normale,
-<5>premere il pulsante △.<4:00>
+<4:01><5>Per sapere quanti attacchi normali
+<5>permette quest'arma,
+<5>premere il tasto △.<4:00>
 @@ 21
-<4:01><5>Per sapere quante volte si può usare
-<5>quest'arma in un attacco normale,
-<5>premere il pulsante □.<4:00>
+<4:01><5>Per sapere quanti attacchi normali
+<5>permette quest'arma,
+<5>premere il tasto □.<4:00>
 @@ 22
 <3:00>・Armi e attacchi normali
 ・Gli attacchi speciali
@@ -75,7 +75,7 @@ Buona fortuna.
 <5>In modalità attacco speciale
 <5>colpite in fretta!!
 <5>Il consiglio migliore che posso darvi ora è di
-<5><4:01>premere i pulsanti il più in fretta possibile!<4:00>
+<5><4:01>premere i tasti il più in fretta possibile!<4:00>
 @@ 25
 <5>Il valore dei turni di carica (CT) aumenta
 <5>quando si lancia un attacco speciale o una magia.
@@ -108,7 +108,7 @@ Buona fortuna.
 <5>un altro personaggio può attaccare,
 <5>purché l'indicatore dell'attacco speciale
 <5>non abbia raggiunto il 100%.
-<5>Ricordatelo e ve ne sarete grati.
+<5>Ricordatelo: vi tornerà utile.
 @@ 28
 <5>Potete scegliere l'ordine in cui usare
 <5>i vostri attacchi normali.
@@ -143,14 +143,14 @@ Buona fortuna.
 <5>e si chiama Gemma Viola.
 <5>La ottenete<4:01> quando colpite
 <5>il nemico a terra.<4:00>
-<5>Questa gemma ripristina il CT una volta.
+<5>Questa gemma fa scendere il CT di 1.
 <5>Di solito il CT si ripristina a ogni turno,
 <5>ma accumulando Gemme Viola potrete
 <5>lanciare attacchi speciali più in fretta.
 @@ 31
 <5>Guardando l'indicatore si vede sempre
 <5>quanta energia ha il nemico.
-<5>Forse dovrei parlare del frustare un cavallo morto(?)
+<5>Forse dovrei dire: uccidere un uomo morto(?)
 <5>Se continuate ad attaccare anche quando
 <5>l'energia del nemico è a 0,
 <5>sullo schermo compare l'avviso "OVER ATTACK".
@@ -165,7 +165,7 @@ Buona fortuna.
 <5>se cercate il tempismo della Combo.<4:00>
 <5>Questo si chiama "Combo Guard" e
 <5>sullo schermo compare l'avviso "Combo Guard".
-<5>Se ritardate la pressione del pulsante,
+<5>Se ritardate la pressione del tasto,
 <5>non avrete più HIT di Combo,
 <5>ma <4:01>la Combo Guard non scatterà.<4:00>
 <5>Chiaro?
@@ -195,7 +195,7 @@ Buona fortuna.
 @@ 35
 <5>Questo significa che il valore dell'indicatore
 <5>alla fine di <4:01>una modalità attacco speciale
-<5>cambia a seconda che i pulsanti siano stati<4:00>
+<5>cambia a seconda che i tasti siano stati<4:00>
 <5>premuti in fretta o lentamente.
 <5>In teoria, con un tempismo perfetto,
 <5>l'indicatore sarebbe già al 100%
@@ -231,7 +231,7 @@ Buona fortuna.
 <5>Potreste pensare che io esageri,
 <5>ma accanto al danno di un attacco speciale
 <5>quello di un attacco normale sembra
-<5>un errore di calcolo.
+<5>un errore di arrotondamento.
 @@ 38
 <5>Il secondo modo di combattere è accumulare
 <5>punti esp.
@@ -366,7 +366,7 @@ dovrò tornare ad Asgard.
 「Sì.
 @@ 59
 <19:ffff>Freya
-「Guarda questo<3:1e>,<3:ff> Lenneth<3:28>.<3:ff>
+「Guarda là<3:1e>,<3:ff> Lenneth<3:28>.<3:ff>
 Quello è il Campo della Memoria.
 @@ 60
 <3:00><5>Salvare la partita
@@ -396,7 +396,7 @@ che profanano i defunti.
 @@ 66
 <19:ffff>Freya
 「Quando gli Einherjar saranno addestrati
-verranno inviati ad Asgard.
+vanno inviati ad Asgard.
 A quel punto
 avrai concluso il primo ciclo
 dei compiti che ti sono stati assegnati. 
@@ -430,7 +430,7 @@ accadono ad Asgard.
 @@ 74
 <5>Il gioco si compone di 8 Capitoli.
 <5>La battaglia finale, "Ragnarok", inizierà quando
-<5>non resteranno più periodi prima
+<5>non resteranno più Periodi prima
 <5>della fine del mondo.
 <5>Siete avvertiti.
 @@ 75
@@ -451,14 +451,14 @@ La stoffa di un Einherjar
 @@ 79
 <19:ffff>Freya
 「Buona fortuna<3:28>.<3:ff>
-Congedarsi dagli Einherjar
-è solo una misura temporanea.
+La separazione dagli Einherjar
+è solo temporanea.
 @@ 80
 <19:ffff>Freya
 「Ah, Lenneth,<page>
-Se non capisci il piano per
-l'addestramento degli Einherjar,
-o per la battaglia,
+Se hai dubbi su come
+addestrare gli Einherjar,
+o sulla battaglia,
 fai le tue domande allo Spiritello.
 @@ 81
 <19:ffff>Freya

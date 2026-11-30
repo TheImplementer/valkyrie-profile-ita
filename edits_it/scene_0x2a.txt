@@ -62,11 +62,11 @@ non verrò punito?
 in un posto come questo?
 @@ 30
 <19:0100>Badrach
-「C'è qualcuno.
+「Arriva qualcuno.
 @@ 31
 <19:0100>Badrach
 「Ehi<3:1e>!<3:ff>
-Cosa vuoi fare di me!
+E io che faccio!?
 @@ 32
 <19:0100>Badrach
 「Ah<3:0c>・・・<3:ff>
@@ -103,12 +103,12 @@ che tiro mancino mi hai giocato!
 @@ 43
 <5><7:03>-<7:01>VIETATO ENTRARE<7:03>-<7:01>
 @@ 44
-<6:650d><19:0100>Bambino
+<6:650d><19:0100>Bambina
 「Cosa ci sarà
 qui dentro?
 @@ 45
 <6:a10d><19:0000>Bambino
-「Smettila.
+「Lascia stare.
 Il nonno ha detto che non dobbiamo
 mai aprirla!!
 @@ 46

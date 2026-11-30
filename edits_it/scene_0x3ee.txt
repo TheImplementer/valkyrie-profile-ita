@@ -2,7 +2,7 @@
 
 @@ 14
 <5><3:05>Effetti collaterali della fusione
-<5>di Valkyrie e dell'omuncolo bambino.<12:130c><17:7800>
+<5>di Valkyrie e della bambina omuncolo.<12:130c><17:7800>
 @@ 15
 <19:0000>Loki
 <3:03>「<18>Il<3:04> potere della creazione!<12:140c><3:64>?<3:03>
@@ -20,7 +20,7 @@
 <19:0100>Valkyrie
 <3:05>「<18>Sì!<17:7800>
 @@ 20
-<5><3:05>Finché in lei vive una memoria infinita,<3:64>
+<5><3:05>In lei vive una memoria infinita,<3:64>
 <3:05><5>non i soli ricordi della ragazza.<12:180c><17:7800>
 @@ 21
 <19:0000>Loki

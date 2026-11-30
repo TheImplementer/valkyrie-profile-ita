@@ -7,6 +7,6 @@
 @@ 16
 <5>Hai trovato Lucerne Hammer.
 @@ 17
-<5>Hai trovato Acquavite.
+<5>Hai trovato Grappa.
 @@ 18
 <5>Hai trovato Concentrazione.

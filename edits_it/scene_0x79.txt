@@ -26,7 +26,7 @@ La ragazza è in pericolo.
 Questo<3:0c>...<3:ff>?
 @@ 19
 <19:ffff>Valkyrie
-「Questo per me non è niente.
+「Che follia.
 @@ 20
 <5> <3:00><7:0b>-<7:01>I poteri di Beliza<7:0b>-<7:01><3:28> 
 <5><3:05>Il sangue umano è il catalizzatore

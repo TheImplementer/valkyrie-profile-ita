@@ -20,10 +20,10 @@ l'occupazione della città
 Andate via di qui<3:0c>・・・
 @@ 20
 <19:ffff>Uomo
-「No! Non lo farò!
+「No! Non lo permetto!
 <3:0c>・・・<3:ff>Non ve li lascerò prendere!
 @@ 22
-<5><3:03>Che cos'è<3:28>?<17:b400>
+<5><3:03>Che succede<3:28>?<17:b400>
 @@ 23
 <19:ffff>Superiore
 「Sei stato troppo tenero<3:0c>...

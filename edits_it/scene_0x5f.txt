@@ -7,29 +7,29 @@
 @@ 14
 <19:0000>Sacerdote
 「Vergine della Battaglia<3:1e>,<3:ff>
-illumina la nostra via, affinché
-possiamo percorrere il sentiero del coraggio!
+illumina il nuovo cammino
+del nostro valoroso amico!
 @@ 15
 <19:0000>Sacerdote
-「Quello spirito<3:28>,<3:ff>
-non sarà mai profanato!
+「Il suo spirito<3:28>,<3:ff>
+non perirà mai!
 @@ 16
 <19:ffff>Cavaliere
-「Ti interessano le armature,
-anche se sei una ragazza?
+「Vi interessano le armature,
+anche se siete una ragazza?
 ・Sì
 ・No
 @@ 17
 <19:ffff>Cavaliere
 「Le armature non riducono soltanto
-i danni che subisci, sai.
-Prendi l'elmo, per esempio:
+i danni che subite, sapete.
+Prendete l'elmo, per esempio:
 rende più difficile svenire.
 Gli stivali aiutano a schivare.
-E i guanti aiutano
+E le manopole aiutano
 a parare i colpi.<page>
 Anche se la loro difesa è bassa,
-non devi trascurare gli oggetti
+non dovete trascurare gli oggetti
 difensivi diversi dall'armatura.
 @@ 18
 <19:ffff>Cavaliere

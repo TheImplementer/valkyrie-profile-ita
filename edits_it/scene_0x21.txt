@@ -6,7 +6,7 @@
 da spennare.
 @@ 15
 <19:ffff>Claire
-「Basta, lasciamo perdere.
+「Bene, per oggi basta.
 Me ne torno a casa.<3:ff>
 @@ 16
 <19:ffff>Claire

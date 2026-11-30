@@ -15,9 +15,9 @@ Va bene non salvare?
 <5>tornare allo scenario del gioco principale.
 @@ 17
 <5>Benvenuto nelle caverne della Porta Serafica
-<5>dove vivono gli dei dell'altro mondo!!
+<5>dove vivono gli dei di un altro mondo!!
 <5>Potrà completare questo dungeon solo chi
-<5>ha raccolto le 8 sfere del gioco principale.
+<5>ha trovato gli 8 gioielli del gioco principale.
 <5>Questa è la tua ultima prova, e affronterai
 <5>i nemici più spietati.
 <5>Quanto bene hai addestrato i tuoi personaggi?

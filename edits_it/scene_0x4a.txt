@@ -1,18 +1,18 @@
 # Valkyrie Profile scene 0x4a (-): 30 records, directory word 3684, package sectors 163209..163313 of VALKYRIE.BIN
 
 @@ 14
-<3:00><18><5>La morte di un eroe
+<3:00><18><5>Una morte da eroe
 <5>è il massimo onore che un uomo possa ottenere.<17:0f27>
 @@ 15
-<3:00><18>Shiho, sei la nostra ispirazione.<17:0f27>
+<3:00><18>Shiho, siete la nostra ispirazione.<17:0f27>
 @@ 16
-<3:00><18><5>Il tuo canto rende gli uomini guerrieri
+<3:00><18><5>Il vostro canto rende gli uomini guerrieri
 <5>che non temono la morte.<17:0f27>
 @@ 17
 <3:00><18><5>E porta così prosperità alla nostra nazione.<17:0f27>
 @@ 18
-<5><3:00><18>Quindi ti prego, non lasciare che le parole
-<5>di quella donna sciocca ti turbino.<17:0f27>
+<5><3:00><18>Quindi vi prego, non lasciate che le parole
+<5>di quella donna sciocca vi turbino.<17:0f27>
 @@ 19
 <19:ffff>Shiho
 「Ascoltate!<3:14>!<3:ff>

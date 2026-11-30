@@ -6,13 +6,13 @@
 potrai usare quella chiave<3:1e>.<3:ff>
 Dai un'occhiata a quelle sbarre di ferro.
 @@ 15
-<3:00><5>Esamina, Parla・・・pulsante ○
+<3:00><5>Esamina, Parla・・・tasto ○
 @@ 16
-<3:00><5>Esamina, Parla・・・pulsante ✕
+<3:00><5>Esamina, Parla・・・tasto ✕
 @@ 17
-<3:00><5>Esamina, Parla・・・pulsante △
+<3:00><5>Esamina, Parla・・・tasto △
 @@ 18
-<3:00><5>Esamina, Parla・・・pulsante □
+<3:00><5>Esamina, Parla・・・tasto □
 @@ 19
 Le sbarre di ferro sono
 ben serrate.

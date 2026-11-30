@@ -14,10 +14,10 @@ quindi vi prego, lasciate che resti.
 <19:ffff>Belenus
 「Vi prego, padre. Ve lo prometto<3:1e>,<3:ff>
 io e Maria ci prenderemo
-buona cura di lei.
+cura di lei.
 @@ 16
 <19:ffff>Padre
-「Molto bene<3:1e>.<3:ff>
+「E va bene<3:1e>.<3:ff>
 È una tua responsabilità, Maria. Educala.
 @@ 17
 <19:ffff>Belenus

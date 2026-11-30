@@ -11,7 +11,7 @@ Sapete come si chiama?
 @@ 15
 <19:ffff>Belenus
 「Asaka<3:14>,<3:ff>
-hai così tanta voglia di non venire?
+proprio non vuoi venire?
 @@ 16
 <19:ffff>Asaka
 「<3:0c>・・・
@@ -45,7 +45,7 @@ e mi serve il tuo aiuto
 per scegliere bene<7:0b>-<7:01>
 @@ 23
 <19:ffff>Asaka
-「Non ci riesco!<3:1e>! <3:ff>
+「Non posso farlo!<3:1e>! <3:ff>
 Avere un simile potere
 sulla vita di qualcuno<3:0c>...
 @@ 24
@@ -63,7 +63,7 @@ e cogliere un fiore?
 「Essere colto era il destino di questo fiore.
 @@ 28
 <19:ffff>Asaka
-「<3:0a>Il destino?
+「<3:0a>Destino?
 @@ 29
 <19:ffff>Belenus
 「<3:ff>Il destino è la via scelta per noi

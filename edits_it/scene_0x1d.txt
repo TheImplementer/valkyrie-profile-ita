@@ -72,8 +72,8 @@ esserti preso<3:03> simili libertà!?<12:7f0b><17:7800>
 <19:0100>Lucian
 <3:03>「<18>Non era<3:02> davvero l'orecchino
 che volevo darti<12:850b><3:0c>・・・<3:03><17:7800><page>
-<3:02><18>Ma pensavo
-che se l'avessi accettato<3:0f>,<3:03> forse<12:860b><3:0c>・・・<3:03><17:7800><page>
+<3:02><18>Ma pensavo che
+se tu l'avessi accettato<3:0f>,<3:03> forse<12:860b><3:0c>・・・<3:03><17:7800><page>
 <3:03><18>No<3:23>,<3:03>
 so <3:02>che scoprirai
 dov'è l'altro orecchino<3:0c>・・・<12:870b><17:7800>
@@ -141,7 +141,7 @@ Non sono ancora pronto a morire!
 <19:0100>Loki
 「Sì<3:32>.<3:ff>
 Le increspature sullo Specchio d'Acqua
-avrebbero dovuto essere ben visibili.
+dovevano essere ben visibili.
 @@ 50
 <19:0000>Odin
 「Sì<3:0c>・・・<3:ff>

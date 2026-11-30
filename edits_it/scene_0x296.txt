@@ -7,4 +7,4 @@
 @@ 16
 È rivolta verso il fondo.
 @@ 17
-È rivolta verso il davanti.
+È rivolta in avanti.

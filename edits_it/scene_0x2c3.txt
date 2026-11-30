@@ -98,7 +98,7 @@ il cristallo ha solo una crepa.<page>
 Non sarebbe possibile ricreare
 questa gemma, ma per ripararla
 si deve prima liberarne il potere
-e poi cristallizzarla di nuovo.
+e poi cristallizzarlo di nuovo.
 Tuttavia
 mi mancano gli strumenti
 per il rito di ricristallizzazione.
@@ -207,7 +207,7 @@ sapere di più?
 ・Filo d'Argento
 ・Candeliere d'Oro
 ・Piuma Incantata
-・Niente
+・Nessuno
 @@ 58
 <6:570d><19:0100>Elfo
 「Le "Gocce Polari" sono

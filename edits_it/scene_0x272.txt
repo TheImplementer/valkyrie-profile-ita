@@ -5,7 +5,7 @@
 <5>"LA TORRE"<page>
 <5>"Un cristallo che contiene"
 <5>"il potere delle stelle."
-<5>"Trascende il potere dello spazio"
+<5>"Il suo potere trascende lo spazio"
 <5>"e apre una via verso un nuovo luogo."
 @@ 15
 <3:08>・・・<3:ff>C'è qualcosa dietro

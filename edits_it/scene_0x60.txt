@@ -32,7 +32,7 @@ Ecco<7:0b>-<7:01>
 「Fallo entrare.
 @@ 20
 <19:ffff>Bert
-「Molto bene<7:0b>-<7:01>
+「Allora<7:0b>-<7:01>
 @@ 21
 <19:ffff>Ernest
 「Esatto<3:1e>. <3:ff>
@@ -55,11 +55,11 @@ il vecchio re era ancora vivo.
 <3:04>fiero mio padre.<3:36> <3:04>Per lui.<3:ff><17:3c00>
 @@ 26
 <19:ffff>Janus
-<18>「<3:04>Avrei eseguito qualunque
+<18>「<3:04>Eseguivo qualunque
 ordine del re.<17:3c00>
 @@ 27
 <19:ffff>Valkyrie
-「<18><3:03>Anche se il lavoro è
+「<18><3:03>Anche se il lavoro era
 disonorevole?<17:3c00>
 @@ 28
 <19:ffff>Janus
@@ -103,7 +103,7 @@ Che cosa gli hai fatto?
 di Fahn<3:0c>・・・<3:ff>
 @@ 38
 <19:ffff>Magnus
-「Ih <3:08>ih <3:ff>ih <3:08>ih <3:ff>ih<3:32>.<3:ff>
+「Eh <3:08>eh <3:ff>eh <3:08>eh <3:ff>eh<3:32>.<3:ff>
 Capisco<3:1e>.<3:ff> Ecco perché.
 @@ 39
 <19:ffff>Magnus
@@ -119,7 +119,7 @@ nella "confraternita" dei cavalieri?
 travestita da uomo・・・
 Lo credevo tutto d'un pezzo.
 Ma ora, ora capisco.<page>
-Ih<3:08> ih<3:ff> ih!
+Eh<3:08> eh<3:ff> eh!
 @@ 42
 <19:ffff>Genevieve
 「Ooh<3:0a>~<3:ff>!
@@ -164,9 +164,9 @@ ripugnante saresti!
 @@ 50
 <19:ffff>Genevieve
 「<3:0c>・・・<3:ff>Ah<3:1e>, <3:ff>Valkyrie, quanto tempo.<page>
-Ma allora la tua armatura era
-celeste<3:28>?<3:ff>O era nera?
-Non credo fosse azzurro pallido <3:0c>・・・<3:ff>
+Ma all'epoca la tua armatura era
+azzurra<3:28>?<3:ff>O era nera?
+Non credo fosse celeste <3:0c>・・・<3:ff>
 @@ 51
 <19:ffff>Genevieve
 「Beh<3:1e>, <3:ff>tanto è

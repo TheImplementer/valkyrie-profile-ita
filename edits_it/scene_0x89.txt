@@ -2,10 +2,10 @@
 
 @@ 14
 <19:ffff>Freya
-「Questo è il Libro degli Incantesimi.
+「Questo è un libro di incantesimi.
 @@ 15
 <19:ffff>Valkyrie
-「Il Libro degli Incantesimi?
+「Un libro di incantesimi?
 @@ 16
 <19:ffff>Freya
 「Sì<3:1e>,<3:ff> è un libro scritto sulle ricerche
@@ -19,8 +19,8 @@ che descrivono tecniche di combattimento
 e altro ancora, oltre a quelli di magia.<page>
 Da questi scritti puoi acquisire
 conoscenze su molte questioni
-che non potresti ricavare altrimenti
-dall'esperienza al fronte.
+che non potresti ricavare
+dalla sola esperienza in battaglia.
 @@ 18
 <3:00><5>Magie e tecniche si imparano
 <5>usando determinati oggetti.

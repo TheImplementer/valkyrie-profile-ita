@@ -12,7 +12,7 @@ anch'io a lanciare incantesimi.
 「Mica può trasformare uno "0"
 in "100", no?
 @@ 16
-<6:a20d><19:0100>Allievo
+<6:a20d><19:0100>Allieva
 「Un ex allievo, e uno che tutti
 chiamavano un genio<3:0c>・・・<3:ff>
 Chissà che cosa avrà fatto
