@@ -444,7 +444,8 @@ the monster names. The exception is an attack that shares a player spell's name:
 | the 4 Jewels which stabilize the World | i 4 Gioielli che stabilizzano il mondo | The Dragon Orb is one (Sfera del Drago). |
 | robber's guild | Gilda dei Ladri | |
 | My lady, Freya | Signora Freya | Valkyrie, after Freya's warning. |
-| the name list (`0xC8`-`0x10A`) | unchanged | A development event list. |
+| the event list (`0xC8`-`0xF0`) | unchanged | A development list ("Lucian tricked (Valhalla)", "Cave of Oblivion 0"-"9"). |
+| the place titles (`0xF1`-`0x10A`) | as on the map labels (`menu_4734.txt`) | The heading over a place's description ("Rovine di Monte Artolia"). Anthill → Formicaio, Lost City of Dipan → Città Perduta di Dipan, as in the scenes. The two "Name undetermined" placeholders stay. |
 
 ## Lines shortened to fit a fixed box
 

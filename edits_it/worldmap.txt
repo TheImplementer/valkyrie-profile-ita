@@ -310,57 +310,57 @@ Cave of Oblivion 8
 @@ 0x00f0
 Cave of Oblivion 9
 @@ 0x00f1
-Artolian Mountain Ruins
+Rovine di Monte Artolia
 @@ 0x00f2
-Forest of Woe
+Foresta del Dolore
 @@ 0x00f3
-Brahms Castle
+Castello di Brahms
 @@ 0x00f4
-Solde Catacombs
+Catacombe di Solde
 @@ 0x00f5
-Dragoncastle Caverns
+Grotte di Dragoncastle
 @@ 0x00f6
-Oddrock Caves
+Grotte di Oddrock
 @@ 0x00f7
-Nethov Swamp
+Palude di Nethov
 @@ 0x00f8
-Gorhla Cult HQ
+Covo di Gorhla
 @@ 0x00f9
-Cave of Thackus
+Grotta di Thackus
 @@ 0x00fa
 Name undetermined (Puzzle)
 @@ 0x00fb
 Name undetermined (Weather)
 @@ 0x00fc
-Black Dream Tower
+Torre del Sogno Nero
 @@ 0x00fd
-Clockwork Mansion
+Villa degli Ingranaggi
 @@ 0x00fe
-Tower of Lezard Valeth
+Torre di Lezard Valeth
 @@ 0x00ff
-Arkdain Ruins
+Rovine di Arkdain
 @@ 0x0100
-Anthill
+Formicaio
 @@ 0x0101
-Salerno Academy
+Accademia di Salerno
 @@ 0x0102
-Lost City of Dipan
+Città Perduta di Dipan
 @@ 0x0103
-Arianrod Labyrinth
+Labirinto di Arianrod
 @@ 0x0104
-Citadel of Flame
+Cittadella di Fuoco
 @@ 0x0105
-Forest of Spirits
+Foresta degli Spiriti
 @@ 0x0106
-Sunken Shrine
+Santuario Sommerso
 @@ 0x0107
-Tombs of Amenti
+Tombe di Amenti
 @@ 0x0108
-Dark Tower of Xervah
+Torre Oscura di Xervah
 @@ 0x0109
-Palace of the Dragon
+Palazzo del Drago
 @@ 0x010a
-Celestial Castle
+Castello Celeste
 @@ 0x012c
 Freya
 「Senti qualcosa?<2>
