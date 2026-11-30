@@ -102,6 +102,43 @@ setting. It doesn't copy the whole clip into sound memory. It **streams** it thr
 Clip `0x94F` streams in 133 refills. This was traced in the TinyPSX emulator, after the emulator was
 fixed to raise that interrupt: before the fix, the stream stalled after its first 256 bytes.
 
+## Inside the header
+
+The header is a one-note song for the sound engine, then the settings of the one sound it plays.
+Checked on clips 0x94F, 0x950, 0x952, 0x960 and 0xAB8:
+
+| offset | what |
+|---|---|
+| `+0` | where the sound settings start: `0x0C` + the length of the song (`1C`, `20`, `24` ...) |
+| `+4` | `0x80000004` |
+| `+8` | the first word minus 8 |
+| `+0x0C` | the song: 8 bytes (`00 00 xx 40 83 00` and the sound's number), then the note |
+| first word | the sound settings, `0x2C` bytes: `+0` = length of the sound data + `0x3C`, `+0x1C` = length of the sound data, `+0x28` = `FFFFFFFF` |
+| first word + `0x2C` | the sound data: a silent block, the speech, then one block with flags `07` that the length doesn't count |
+
+**The note lasts as long as the speech.** Its length is counted in ticks of 16 ms, written in pieces
+of up to 250 ticks: `3C fa fc 7F` for a piece the note carries on from, `3C n n-1 7F` for the last
+one, then `80`. "How nostalgic" is one piece of 84 ticks (1.34 s); Odin's 5.6-second Ragnarok line is
+250 + 102 ticks. A few long clips repeat a piece with a loop (`8D` ... `8E 02`) instead of writing it
+twice. This explains the header lengths in "The file" above: a longer note needs more pieces, so the
+longer headers are the longer clips. The message box stops the voice when the song ends, so a new
+recording needs a note at least as long as itself.
+
+## Replacing a clip
+
+A dubbing test (an experiment, not part of this repository's tools) wrote new recordings into a copy of
+the disc this way. It resamples each one to 22,050 Hz,
+encodes it as SPU-ADPCM, writes a song of the right length and keeps the original's sound settings.
+
+* **When it fits** in the clip's sectors (the size in the file table), it goes in place.
+* **When it is longer**, it goes into the 13,500 empty sectors after the last file, between the
+  markers those sectors have every 50 sectors. The file table word then gets the new position, and
+  the size byte table the new size. The loader takes the size from that byte table, not from the
+  next file's position, so the clips on either side don't notice.
+
+Tested in TinyPSX on 2026-11-17: Frei's welcome (scene `0x1B`) played all seven of its lines in Italian,
+including one that was moved to the empty sectors.
+
 ## What the translation does with them
 
 The translation keeps the original voices. Every `<12>` and `<18>` stays in place, next to the words it
@@ -109,7 +146,6 @@ times (`docs/GLOSSARY.md`). When a line is rewritten, moving `<18>` changes when
 
 ## Not known yet
 
-* **The longer headers:** what the `20`, `24` and `28` layouts hold besides the sound data.
 * **The sample rate:** 22,050 Hz fits the measured lengths. The voice's pitch register (`0x085F`, about
   23 kHz) is close but not equal.
 * **A skipped clip:** `0x8005A74C` can skip a load and still advance the slot counter. Under which
