@@ -1,0 +1,7 @@
+# Valkyrie Profile battle results labels: the "Purify Completion" banner and the pictures over the experience gained after a battle
+# (vp_battle_labels.py). One "name = text" line per label; each is redrawn at the English picture's
+# size, squeezed if it is wider. The Japanese line under each label is kept.
+experience = Esperienza
+magic_gem = Gemme Magiche
+total = Esperienza totale
+purify = Purificazione compiuta

@@ -447,6 +447,18 @@ the monster names. The exception is an attack that shares a player spell's name:
 | the event list (`0xC8`-`0xF0`) | unchanged | A development list ("Lucian tricked (Valhalla)", "Cave of Oblivion 0"-"9"). |
 | the place titles (`0xF1`-`0x10A`) | as on the map labels (`menu_4734.txt`) | The heading over a place's description ("Rovine di Monte Artolia"). Anthill → Formicaio, Lost City of Dipan → Città Perduta di Dipan, as in the scenes. The two "Name undetermined" placeholders stay. |
 
+## Battle results (`battle_results.txt`)
+
+The three labels over the experience gained after a battle are pictures (`vp_battle_labels.py`),
+redrawn in the same serif italic at the English picture's size. The Japanese line under each is kept.
+
+| English | Italian | Note |
+|---|---|---|
+| Experience | Esperienza | |
+| Magic Gem | Gemme Magiche | As the battle pickups (Magic Gems). The picture is 84 px wide, so the text is squeezed to 72%. |
+| Total Experience | Esperienza totale | |
+| Purify Completion (the banner when a battle is won) | Purificazione compiuta | Over its Japanese 浄化完了, which stays. Squeezed to 76% of its width. |
+
 ## Lines shortened to fit a fixed box
 
 Menu labels are drawn at fixed places, and some dialogue boxes have a fixed width that the build
