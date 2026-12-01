@@ -1,4 +1,5 @@
-"""The camp menu's tabs: the Topic and Sort boxes above the item lists, which can be made wider.
+"""The camp menu's tabs: the Topic and Sort boxes above the item lists, which can be made wider;
+and the green bar behind the selected entry of the camp menu's top level, which can be resized.
 The same program holds the small italic font's table, which `build_file` also gives the menus'
 accented letters (vp_accents.small_italic_patch).
 
@@ -15,11 +16,25 @@ function (0x8004081C) draws the frame, the background and both shadows from the 
 wider box gives a wider tab. The label is drawn in a large italic, about 1.8 times its width in
 the menu font, so a translated label can outgrow the English tab.
 
-Edit file (`export --camp-tabs`):
+The top level (Skill, Use Item ... Data, messages 1-10 of menu table 2175) is a list of ten
+32-byte records, one per entry, in message order:
+
+    +0  0
+    +4  u32 three pointers (the entry's handler and two shared ones)
+    +16 u16 x4: the entry reached by up, down, left, right (1-10)
+    +24 s16 x, s16 y; +28 u16 width, u16 height (16)
+
+The green bar behind the selected entry is drawn from x, y and that width, fading out over its
+last dozen pixels. The English widths are the label's width in the menu font plus 24 to 34, so
+a longer translation needs a wider bar and a shorter one looks better with a narrower one.
+
+Edit file (`export --camp-tabs`); the top level's entries are keyed by their message id (1-10):
 
     # Valkyrie Profile camp menu tabs ...
     @@ 0x32 Sort
     width 112
+    @@ 0x1 Skill (top level highlight, x 30)
+    width 76
 """
 import re
 import struct
@@ -50,6 +65,29 @@ def tabs(data):
 
 
 ICONS = {4: 'Start', 8: 'Triangle'}
+TOP = 10                    # entries in the top level
+TOP_REC = 32
+
+
+def highlights(data):
+    """[(message id, record offset, x, width)] for the top level's entries (message id = 1-10), or []."""
+    end = len(data) - TOP * TOP_REC
+    for off in range(0, end, 4):
+        if data[off:off + 4] != bytes(4):
+            continue
+        shared = data[off + 8:off + 16]
+        out = []
+        for i in range(TOP):
+            r = off + i * TOP_REC
+            links = struct.unpack_from('<4H', data, r + 16)
+            x, y, w, h = struct.unpack_from('<hhHH', data, r + 24)
+            if (data[r:r + 4] != bytes(4) or data[r + 8:r + 16] != shared or data[r + 7] != 0x80
+                    or not all(1 <= v <= TOP for v in links) or h != 16 or not 0 < x < 512):
+                break
+            out.append((i + 1, r, x, w))
+        if len(out) == TOP:
+            return out
+    return []
 
 
 def is_edit_file(path):
@@ -87,21 +125,35 @@ def edit_file_text(data, names=None):
     for mid, icon, off, w, h, x in tabs(data):
         lines += [f'@@ {mid:#x} {names.get(mid, "")} ({ICONS.get(icon, f"icon {icon}")}, label at x {x})'.replace('  ', ' '),
                   f'width {w}']
+    top = highlights(data)
+    if top:
+        lines += ['', '# The camp menu\'s top level: the green bar behind the selected entry starts at the x below.',
+                  '# The English bars are the label\'s menu-font width plus 24 to 34 pixels; keep a bar short of',
+                  '# the next column\'s x.']
+        for mid, off, x, w in top:
+            lines += [f'@@ {mid:#x} {names.get(mid, "")} (top level highlight, x {x})'.replace('  ', ' '),
+                      f'width {w}']
     return '\n'.join(lines) + '\n'
 
 
 def apply(data, widths, origin=''):
     """data with the boxes' widths set; returns (new data, [(message id, old width, new width)])."""
     data = bytearray(data); found = {t[0]: t for t in tabs(data)}; changed = []
+    top = {t[0]: t for t in highlights(data)}
     for mid, w in sorted(widths.items()):
-        if mid not in found:
+        if mid in found:
+            off, old = found[mid][2] + 16, found[mid][3]
+        elif mid in top:
+            off, old = top[mid][1] + 28, top[mid][3]
+        else:
             raise ValueError(f'{origin}the camp menu has no tab labelled by message {mid:#x} '
-                             f'(tabs: {", ".join(hex(m) for m in found)})')
+                             f'(tabs: {", ".join(hex(m) for m in found)}; top level: '
+                             f'{", ".join(hex(m) for m in top) or "not found"})')
         if not MIN_W <= w <= MAX_W:
-            raise ValueError(f'{origin}tab {mid:#x}: width {w} is outside {MIN_W}..{MAX_W}')
-        off, old = found[mid][2], found[mid][3]
+            raise ValueError(f'{origin}{"tab" if mid in found else "top level entry"} {mid:#x}: '
+                             f'width {w} is outside {MIN_W}..{MAX_W}')
         if w != old:
-            struct.pack_into('<H', data, off + 16, w); changed.append((mid, old, w))
+            struct.pack_into('<H', data, off, w); changed.append((mid, old, w))
     return bytes(data), changed
 
 
@@ -112,7 +164,8 @@ def build_file(ed, arc, dirw, widths, log=print, accents=None):
     f = ed.vtitle.TitleFile(ed, arc, dirw, WORD); f.label = f'camp menu file {WORD}'
     data, changed = apply(f.data, widths)
     for mid, old, w in changed:
-        log(f'  tab {mid:#x}: box {old} -> {w} px wide')
+        log(f'  {"top level entry" if mid <= TOP else "tab"} {mid:#x}: '
+            f'{"highlight" if mid <= TOP else "box"} {old} -> {w} px wide')
     if accents:
         acc = ed.vmenu._load('vp_accents')
         pkg, part = acc.SMALL_SHEET

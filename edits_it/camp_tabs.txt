@@ -10,3 +10,17 @@ width 96
 # 111 the two tabs share one border line; any wider and they overlap.
 @@ 0x32 Sort (Start, label at x 48)
 width 111
+
+# The camp menu's top level: the green bar behind the selected entry, from x. The English bars are
+# the label's menu-font width plus 24 to 34 pixels; these give the Italian labels the same margin.
+# Usa oggetto (62) would want 92, but the bar must end before Reliquie's column at x 202.
+@@ 0x1 Tecniche (top level highlight, x 30)
+width 76
+@@ 0x2 Usa oggetto (top level highlight, x 115)
+width 88
+@@ 0x3 Reliquie (top level highlight, x 202)
+width 72
+@@ 0x7 Trasferisci (top level highlight, x 115)
+width 84
+@@ 0x9 Opzioni (top level highlight, x 301)
+width 68

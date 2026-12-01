@@ -25,7 +25,8 @@ are linked with the camp-menu tables the same way.
 
 The camp menu's Topic and Sort tabs are boxes of a fixed width in the camp menu program (file 2174),
 drawn from a layout record: `export --camp-tabs` writes their widths, and `build` widens a box for a
-longer label (vp_camp_tabs.py).
+longer label (vp_camp_tabs.py). The same file sets the green bar behind the selected entry of the
+camp menu's top level (keyed by message id 1-10), sized for the English labels.
 
 `export` writes a scene's text records to an editable file; change the text of any record and pass
 the file to `build`, which writes OUT.cue + OUT.bin: a copy of the image with the edited scenes
