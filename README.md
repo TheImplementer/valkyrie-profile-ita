@@ -31,6 +31,7 @@ correzioni sono benvenute.*
 | [`docs/GLOSSARY.md`](docs/GLOSSARY.md) | The names, terms and forms of address chosen, and why. |
 | [`docs/VALKYRIE_BIN_TABLE.md`](docs/VALKYRIE_BIN_TABLE.md) | How the encrypted table at the start of `VALKYRIE.BIN` lists the game's 4,472 files: where each one is on the disc and how big it is. |
 | [`docs/SLZ_COMPRESSION.md`](docs/SLZ_COMPRESSION.md) | How the game's two compression formats (SLZ types 1 and 2) work, with worked examples and a decoder. |
+| [`docs/COMPRESSION_EXPERIMENT.md`](docs/COMPRESSION_EXPERIMENT.md) | A side experiment, not used by the translation: formats that beat SLZ, timed on an emulated PS1, and one of them added to the game as SLZ type 3. |
 | [`docs/SCENE_TEXT_FORMAT.md`](docs/SCENE_TEXT_FORMAT.md) | How a scene's text is stored: the scene block, records, text commands and per-scene fonts, with one line taken apart byte by byte. |
 | [`docs/FONTS_AND_GLYPHS.md`](docs/FONTS_AND_GLYPHS.md) | The game's many small fonts (scene, menu, battle, italic titles, title-screen pictures), how a byte becomes a letter, and how accented letters are added. |
 | [`docs/EVENT_SCRIPT.md`](docs/EVENT_SCRIPT.md) | The program in every scene that runs its events: the virtual machine, its instructions and built-ins, the story counters, and the game's first line traced through the code. |

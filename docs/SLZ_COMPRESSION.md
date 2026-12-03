@@ -2,7 +2,8 @@
 
 Most of what Valkyrie Profile loads from the disc is compressed: scene scripts and text, fonts,
 graphics and program code. The data starts with the letters `SLZ`, and the romhacking community calls
-the two formats SLZ01 and SLZ02. This document explains both.
+the two formats SLZ01 and SLZ02. This document explains both. An experiment with better formats, and
+with a third type added to the game, is written up in `COMPRESSION_EXPERIMENT.md`.
 
 The numbers below come from a survey of every SLZ stream on disc 1: 13,772 of them, each decoded to
 exactly the size its header gives, using exactly the bytes its header gives.
